@@ -1,0 +1,1001 @@
+<!DOCTYPE html><html lang="es" style="width: 1280px; height: 1704px; overflow: hidden; position: relative;"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+}
+::-webkit-scrollbar { display: none; }
+
+.book-stage {
+  perspective: 750px;
+}
+.book-cover-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: rotateY(-8deg) rotateX(2deg);
+}
+.book-card:hover .book-cover-3d {
+  transform: rotateY(-14deg) rotateX(3deg) translateY(-4px) scale(1.02);
+  box-shadow: 10px 14px 22px -4px rgba(15, 37, 72, 0.35), 0 0 12px -2px rgba(197, 160, 89, 0.3);
+}
+.book-spine-lighting {
+  background: linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 4%, rgba(0,0,0,0.38) 7%, transparent 16%);
+}
+.gold-foil-text {
+  background: linear-gradient(135deg, #FFF3D6 0%, #D8B168 45%, #FBF0D9 70%, #9B752A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-tertiary-fixed":"#00201d","on-primary-container":"#89a4dc","on-tertiary-container":"#44b5a8","surface-dim":"#cbdbf5","secondary":"#775a19","on-secondary-container":"#785a1a","secondary-fixed":"#ffdea5","secondary-container":"#fed488","surface-container-lowest":"#ffffff","primary-container":"#1b396a","inverse-surface":"#213145","secondary-fixed-dim":"#e9c176","on-primary":"#ffffff","on-primary-fixed-variant":"#2a4678","surface-variant":"#d3e4fe","on-background":"#0b1c30","surface-container-high":"#dce9ff","tertiary-fixed":"#89f5e7","tertiary":"#002a26","error":"#ba1a1a","surface-container":"#e5eeff","surface-container-highest":"#d3e4fe","on-error-container":"#93000a","on-primary-fixed":"#001a40","tertiary-fixed-dim":"#6bd8cb","primary-fixed":"#d7e2ff","primary":"#002351","inverse-primary":"#acc7ff","on-tertiary-fixed-variant":"#005049","outline":"#747780","surface-container-low":"#eff4ff","error-container":"#ffdad6","on-secondary-fixed":"#261900","primary-fixed-dim":"#acc7ff","on-secondary-fixed-variant":"#5d4201","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","on-secondary":"#ffffff","outline-variant":"#c4c6d0","surface":"#f8f9ff","background":"#f8f9ff","on-surface":"#0b1c30","on-tertiary":"#ffffff","on-surface-variant":"#44474f","surface-tint":"#435e91","surface-bright":"#f8f9ff","tertiary-container":"#00423c","tecnm-blue":"#1B396A","tecnm-blue-hover":"#244B88","tecnm-imperial":"#0F2548","tecnm-gold":"#C5A059","tecnm-gold-light":"#ecd49c","slate-bg":"#F4F6F9","carbon":"#1E293B","slate-steel":"#64748B","slate-border":"#E2E8F0"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-md":"1rem","space-sm":"0.5rem","space-xs":"0.25rem","gutter-mobile":"1rem","margin":"2rem","space-xl":"2.5rem","space-lg":"1.5rem","margin-mobile":"1rem"},"fontFamily":{"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"citation-code":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline":["Plus Jakarta Sans","sans-serif"],"body":["Inter","sans-serif"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-hero":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"citation-code":["13px",{"lineHeight":"20px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}]}}}};</script></head><body class="bg-slate-bg dark:bg-[#0b1320] font-body text-carbon dark:text-slate-100 min-h-screen antialiased selection:bg-tecnm-gold/30 selection:text-tecnm-imperial transition-colors duration-200">
+<!-- Fixed Sidebar (288px / w-72) -->
+<aside class="fixed left-0 top-0 bottom-0 w-72 bg-tecnm-imperial text-white z-40 flex flex-col justify-between p-6 shadow-xl border-r border-[#1B396A]/40">
+<div class="flex flex-col gap-6">
+<!-- Brand / Header -->
+<div class="flex items-center gap-3 pb-5 border-b border-white/10">
+<div class="w-11 h-11 rounded-xl bg-tecnm-gold flex items-center justify-center text-tecnm-imperial font-headline font-extrabold shadow-md shrink-0">
+<span class="material-symbols-outlined text-[26px] text-tecnm-imperial">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-lg font-bold text-white leading-tight tracking-tight">Tec Monclova</span>
+<span class="text-[10px] text-[#A7C2E8] uppercase tracking-wider font-semibold">TecNM • Sistema Bibliotecario</span>
+</div>
+</div>
+<!-- Section Label -->
+<div class="px-2">
+<span class="text-[11px] text-[#8EAED8] uppercase tracking-widest font-bold">Módulos de Gestión</span>
+</div>
+<!-- Navigation links -->
+<nav class="flex flex-col gap-1.5" data-active-classes="bg-[#1B396A] text-white font-semibold shadow-sm border-l-4 border-tecnm-gold pl-2.5"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" data-path="dashboard-general" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">dashboard</span>
+  Dashboard General
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" data-path="inventario" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">shelves</span>
+  Inventario
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" data-path="circulacion-y-prestamos" href="#">
+<span class="material-symbols-outlined text-tecnm-gold text-[20px]">assignment_return</span>Devolución</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" data-path="registro-de-asistencia" href="#">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">how_to_reg</span>Registro de Asistencia
+</a></nav>
+</div>
+<!-- User Info Footer -->
+<div class="pt-3 pb-1"><button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#1B396A]/60 hover:bg-[#1B396A] text-slate-200 hover:text-white transition-all text-sm font-medium border border-white/10 shadow-xs group" id="themeToggleBtn" onclick="toggleDarkMode()" type="button"><span class="material-symbols-outlined text-tecnm-gold text-[20px] transition-transform duration-300 group-hover:rotate-12" id="themeToggleIcon">dark_mode</span><span class="text-xs font-semibold tracking-wide" id="themeToggleLabel">Modo Oscuro</span></button></div><div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#1B396A] flex items-center justify-center text-white border border-white/20 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px] text-tecnm-gold">person</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-xs font-semibold text-white truncate">Lic. M. Rodríguez</span>
+<span class="text-[10.5px] text-[#A7C2E8] truncate">Administradora del Sistema</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[#8EAED8] text-xs pt-1 px-1">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> En línea</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-white transition-colors" title="Cerrar sesión">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Container -->
+<div class="pl-72 flex flex-col min-h-screen bg-slate-bg dark:bg-[#0b1320] transition-colors duration-200">
+<main class="w-full flex-1 bg-slate-bg dark:bg-[#0b1320] pb-12 transition-colors duration-200"><div class="flex flex-col w-full">
+<!-- Banner Superior Edge-to-Edge Institucional TecNM -->
+<header class="w-full bg-surface-container-lowest dark:bg-[#121c2d] shadow-sm px-gutter py-space-md flex flex-col md:flex-row md:items-center md:justify-between gap-space-sm transition-colors duration-200">
+<div class="flex items-center gap-space-md min-w-0">
+
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-lg text-headline-md font-bold text-primary dark:text-surface-variant tracking-tight truncate">Biblioteca Tec Monclova</span>
+
+</div>
+
+</div>
+</div>
+
+</header>
+<!-- Contenedor Principal con Separación Estructurada -->
+<div class="w-full px-gutter py-space-lg flex flex-col gap-space-xl">
+<!-- 2. Tarjeta Superior: Buscador de Préstamo Activo -->
+<section class="w-full bg-surface-container-lowest dark:bg-[#121c2d] rounded-xl shadow-md overflow-hidden transition-all duration-200">
+<!-- Cabecera Azul Oscuro Institucional -->
+<div class="w-full bg-primary text-on-primary px-space-lg py-space-md flex items-center justify-between gap-space-sm flex-wrap">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[24px] text-secondary-fixed">manage_search</span>
+<h2 class="font-headline-md text-headline-sm font-semibold tracking-tight text-on-primary">Recepción de prestamos</h2>
+</div>
+
+</div>
+<!-- Cuerpo del Buscador -->
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row gap-space-sm items-stretch">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-slate-400 text-[22px]">search</span>
+<input class="w-full pl-11 pr-10 py-3 rounded-lg bg-surface dark:bg-[#0e1726] text-on-surface dark:text-slate-100 placeholder:text-on-surface-variant/70 font-body-md text-body-md shadow-inner focus:outline-none focus:ring-2 focus:ring-secondary-fixed transition-all" id="searchLoanInput" placeholder="#PR-2024-082" type="text" value="">
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary dark:text-slate-400 transition-colors" onclick="clearSearchInput()" title="Borrar" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<button class="px-6 py-3 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md transition-all shrink-0 active:scale-95" onclick="triggerSearch()" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">search</span>
+<span>Buscar Préstamo</span>
+</button>
+</div>
+<!-- Chips de Accesos Rápidos a Préstamos Pendientes -->
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-slate-400 font-semibold shrink-0">Préstamos Pendientes:</span>
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-3 py-1 rounded-full bg-secondary-container/50 hover:bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-sm transition-all flex items-center gap-1.5 group" onclick="loadLoanPreset('#PR-2024-082', 'Castillo R., Lucía Fernanda', '20051280', 'Ing. Gestión Empresarial', 'Alumno', '#1269', 'Estructura de Datos con C++', '005.133', '.T292e', '2024-10-02', '2024-10-09', '2024-10-12')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="font-bold">#PR-2024-082</span>
+<span class="text-on-surface-variant dark:text-slate-600 font-normal group-hover:text-on-secondary-container">• Lucía F.</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container dark:bg-[#1a253a] hover:bg-surface-container-high text-on-surface dark:text-slate-200 font-label-md text-label-md shadow-sm transition-all flex items-center gap-1.5" onclick="loadLoanPreset('#PR-2024-081', 'Mendoza V., Carlos Javier', '19050412', 'Ing. Mecatrónica', 'Docente', '#2041', 'Robótica Industrial: Control Cinemático', '629.892', '.M45r', '2024-10-04', '2024-10-14', '2024-10-12')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-medium">#PR-2024-081</span>
+<span class="text-on-surface-variant dark:text-slate-400 font-normal">• Carlos M.</span>
+</button>
+<button class="px-3 py-1 rounded-full bg-surface-container dark:bg-[#1a253a] hover:bg-surface-container-high text-on-surface dark:text-slate-200 font-label-md text-label-md shadow-sm transition-all flex items-center gap-1.5" onclick="loadLoanPreset('#PR-2024-080', 'Gómez H., Andrea Sofía', '21050993', 'Ing. Industrial', 'Alumno', '#0894', 'Investigación de Operaciones Avanzada', '658.403', '.G65i', '2024-10-05', '2024-10-12', '2024-10-12')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-medium">#PR-2024-080</span>
+<span class="text-on-surface-variant dark:text-slate-400 font-normal">• Andrea G.</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Resumen del Préstamo Activo (Bento Grid Modular de Sólo Lectura) -->
+<section class="w-full bg-surface-container-lowest dark:bg-[#121c2d] rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg transition-all duration-200">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container dark:bg-[#1a253a] flex items-center justify-center text-primary dark:text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-slate-100">Resumen y Verificación de Ejemplar</h3>
+
+</div>
+</div>
+<!-- Folio Préstamo Tag -->
+<div class="flex items-center gap-2 self-start sm:self-auto bg-surface-container dark:bg-[#1b273d] px-3.5 py-1.5 rounded-lg shadow-inner">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant dark:text-slate-400 font-semibold">Folio Activo:</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-secondary-fixed" id="activeLoanTag">#PR-2024-0082</span>
+</div>
+</div>
+<!-- Bento Cards Grid: Ejemplar, Prestatario, Evaluación -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- Columna 1: Datos del Ejemplar (5 cols) -->
+<div class="lg:col-span-5 bg-surface dark:bg-[#0e1726] rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm h-full justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold">Datos del Ejemplar</span>
+<span class="px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary font-citation-code text-citation-code font-semibold shadow-xs" id="bookFolioBadge">Folio: #1269</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-slate-100 leading-snug" id="bookTitle">Estructura de Datos con C++</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Edición 4ta • Acervo General de Ciencias Básicas</span>
+</div>
+<!-- Catalogación Dewey / Cutter -->
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] shadow-xs flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-medium">Clasificación Dewey</span>
+<span class="font-citation-code text-citation-code font-bold text-on-surface dark:text-slate-200" id="deweyCode">005.133</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] shadow-xs flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-medium">Clave Cutter</span>
+<span class="font-citation-code text-citation-code font-bold text-on-surface dark:text-slate-200" id="cutterCode">.T292e</span>
+</div>
+</div>
+<!-- Ubicación física fija -->
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-high/60 dark:bg-[#19263c] text-on-surface dark:text-slate-300 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary dark:text-secondary-fixed">shelves</span>
+<span>Ubicación: <strong>Estante 1.1.1</strong></span>
+</div>
+</div>
+<!-- Columna 2: Datos del Prestatario (4 cols) -->
+<div class="lg:col-span-4 bg-surface dark:bg-[#0e1726] rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm h-full justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold">Datos del Prestatario</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-xs" id="borrowerTypeBadge">Alumno</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-slate-100" id="borrowerName">Castillo R., Lucía Fernanda</h4>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Matrícula:</span>
+<span class="font-citation-code text-citation-code font-semibold text-primary dark:text-secondary-fixed-dim" id="borrowerId">20051280</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] shadow-xs flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-medium">Carrera / Departamento</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface dark:text-slate-200" id="borrowerCareer">Ing. Gestión Empresarial</span>
+<div class="flex items-center gap-1.5 text-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span><br></span>
+</div>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm px-1 text-on-surface-variant dark:text-slate-400">
+<span>Historial préstamos:</span>
+<span class="font-bold text-on-surface dark:text-slate-200">14 concluidos</span>
+</div>
+</div>
+<!-- Columna 3: Fechas y Evaluación de Cumplimiento (3 cols) -->
+<div class="lg:col-span-3 bg-surface dark:bg-[#0e1726] rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm h-full justify-between">
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold">Plazos y Cumplimiento</span>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center text-body-sm text-body-sm">
+<span class="text-on-surface-variant dark:text-slate-400">Fecha de Salida:</span>
+<span class="font-semibold text-on-surface dark:text-slate-200" id="dateIssued">02/Oct/2024</span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-body-sm">
+<span class="text-on-surface-variant dark:text-slate-400">Fecha Límite:</span>
+<span class="font-bold text-primary dark:text-secondary-fixed" id="dateDue">09/Oct/2024</span>
+</div>
+</div>
+<!-- Selector de Fecha Real de Entrega -->
+<div class="flex flex-col gap-1 mt-1">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant dark:text-slate-400 font-semibold" for="returnDateInput">Fecha Real de Entrega:</label>
+<input class="w-full px-3 py-1.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] text-on-surface dark:text-slate-100 font-body-md text-body-md shadow-xs focus:ring-2 focus:ring-secondary-fixed focus:outline-none transition-all" id="returnDateInput" onchange="evaluateCompliance()" type="date" value="2024-10-12">
+</div>
+</div>
+<!-- Pastilla de Cumplimiento Automática con Punto Indicador -->
+<div class="p-3 rounded-xl bg-error-container text-on-error-container shadow-xs flex flex-col gap-1 transition-all" id="complianceBadgeContainer">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Estado de Devolución:</span>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error shrink-0 animate-ping" id="complianceDot"></span>
+<span class="font-headline-sm text-label-lg font-bold text-error" id="complianceText">Con retraso de 3 días</span>
+</div>
+<span class="font-body-sm text-body-sm opacity-90" id="complianceDetail">Corresponde sanción administrativa temporal conforme al reglamento.</span>
+</div>
+</div>
+</div>
+<!-- Barra de Acciones del Préstamo -->
+<div class="w-full pt-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-surface-container dark:bg-[#19253b] hover:bg-surface-container-high text-on-surface dark:text-slate-200 font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm transition-all" onclick="resetLoanSummary()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Limpiar Formulario</span>
+</button>
+<div class="w-full sm:w-auto flex items-center gap-3">
+<button class="w-full sm:w-auto px-7 py-3 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-bold flex items-center justify-center gap-2.5 shadow-lg shadow-primary/20 hover:shadow-xl transition-all active:scale-98" onclick="confirmReturnProcess()" type="button">
+<span class="material-symbols-outlined text-[22px] text-secondary-fixed">assignment_turned_in</span>
+<span>Confirmar Devolución e Ingresar a Acervo</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4. Historial de Devoluciones (Tabla Completa y Filtrado por Periodo) -->
+<section class="w-full bg-surface-container-lowest dark:bg-[#121c2d] rounded-xl shadow-md p-space-lg flex flex-col gap-space-md transition-all duration-200">
+<!-- Encabezado de la Tabla y Filtros de Periodo -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[22px] text-secondary-fixed">history</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-slate-100">Historial de Devoluciones</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Bitácora oficial de ingresos a biblioteca y control de puntualidad</p>
+</div>
+</div>
+<!-- Grupo de Filtros de Periodo + Exportar -->
+<div class="flex flex-wrap items-center gap-space-xs self-start lg:self-auto">
+<div class="bg-surface-container dark:bg-[#19253b] p-1 rounded-lg flex items-center gap-1 shadow-inner" id="periodFilterGroup">
+<button class="filter-period-btn px-3 py-1.5 rounded-md font-label-md text-label-md font-semibold bg-surface-container-lowest dark:bg-[#121c2d] text-primary dark:text-secondary-fixed shadow-xs transition-all" onclick="setFilterPeriod('hoy', this)" type="button">
+              Hoy
+            </button>
+<button class="filter-period-btn px-3 py-1.5 rounded-md font-label-md text-label-md font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all" onclick="setFilterPeriod('semana', this)" type="button">
+              Esta Semana
+            </button>
+<button class="filter-period-btn px-3 py-1.5 rounded-md font-label-md text-label-md font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all" onclick="setFilterPeriod('mes', this)" type="button">
+              Este Mes
+            </button>
+</div>
+<button class="px-4 py-2 rounded-lg bg-surface dark:bg-[#182337] hover:bg-surface-container text-primary dark:text-secondary-fixed font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-all" onclick="exportLogModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Exportar Bitácora</span>
+</button>
+</div>
+</div>
+<!-- Tabla Responsive -->
+<div class="w-full overflow-x-auto rounded-xl bg-surface dark:bg-[#0e1726] shadow-inner">
+<table class="w-full text-left border-collapse min-w-[850px]">
+<thead>
+<tr class="bg-surface-container-high/60 dark:bg-[#172338] text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-4 font-semibold">Folio Préstamo</th>
+<th class="py-3.5 px-4 font-semibold">Ejemplar en Acervo</th>
+<th class="py-3.5 px-4 font-semibold">Prestatario</th>
+<th class="py-3.5 px-4 font-semibold">Fecha Límite</th>
+<th class="py-3.5 px-4 font-semibold">Fecha Entrega</th>
+<th class="py-3.5 px-4 font-semibold">Cumplimiento</th>
+<th class="py-3.5 px-4 font-semibold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface dark:text-slate-200" id="historyTableBody">
+<!-- Fila 1: Folio 082 -->
+<tr class="hover:bg-surface-container-low dark:hover:bg-[#142034] transition-colors">
+<td class="py-3.5 px-4 font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed">
+                #PR-2024-082
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col min-w-0">
+<span class="font-bold text-on-surface dark:text-slate-100">Estructura de Datos con C++</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest dark:bg-[#1c2a42] text-[10px] font-citation-code font-semibold">Folio #1269</span>
+<span class="text-on-surface-variant dark:text-slate-400 text-[11px]">005.133 .T292e</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface dark:text-slate-100">Castillo R., Lucía Fernanda</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant dark:text-slate-400">
+<span>Mat: 20051280</span>
+<span>•</span>
+<span class="text-secondary dark:text-secondary-fixed font-semibold">Alumno</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-medium">09/Oct/2024</td>
+<td class="py-3.5 px-4 font-bold text-primary dark:text-slate-100">12/Oct/2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Con retraso (3 días)
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="showReceipt('#PR-2024-082', 'Castillo R., Lucía Fernanda', 'Estructura de Datos con C++', 'Con retraso (3 días)')" title="Ver Comprobante" type="button">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="openDetalleModal({folio:'#PR-2024-082', prestatario:'Castillo R., Lucía Fernanda', matricula:'20051280', tipo:'Alumno', carrera:'Ing. Gestión Empresarial', correo:'lucia.castillo@monclova.tecnm.mx', folioAcervo:'#1269', titulo:'Estructura de Datos con C++', autor:'D.S. Malik • Cengage Learning', dewey:'005.133', cutter:'.T292e', ubicacion:'Estante B-04 / Pasillo 2 (Campus Monclova)', fechaSalida:'02/Oct/2024', fechaLimite:'09/Oct/2024', fechaEntrega:'12/Oct/2024', cumplimiento:'Con retraso (3 días)', observaciones:'Entrega recibida con 3 días hábiles de mora. Aplica suspensión administrativa temporal de préstamos a domicilio de acuerdo al Art. 42 del Reglamento Bibliotecario TecNM.'})" title="Detalle del Préstamo" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 2: Folio 081 -->
+<tr class="hover:bg-surface-container-low dark:hover:bg-[#142034] transition-colors">
+<td class="py-3.5 px-4 font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed">
+                #PR-2024-081
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col min-w-0">
+<span class="font-bold text-on-surface dark:text-slate-100">Robótica Industrial: Control Cinemático</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest dark:bg-[#1c2a42] text-[10px] font-citation-code font-semibold">Folio #2041</span>
+<span class="text-on-surface-variant dark:text-slate-400 text-[11px]">629.892 .M45r</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface dark:text-slate-100">Mendoza V., Carlos Javier</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant dark:text-slate-400">
+<span>Nom: 19050412</span>
+<span>•</span>
+<span class="text-tertiary-fixed-dim font-bold">Docente</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-medium">14/Oct/2024</td>
+<td class="py-3.5 px-4 font-bold text-primary dark:text-slate-100">12/Oct/2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D1FAE5] dark:bg-[#0C3825] border border-[#A7F3D0] dark:border-[#15803D] text-[#065F46] dark:text-[#6EE7B7] text-label-sm font-label-sm font-bold shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] dark:bg-[#4ADE80]"></span>A tiempo</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="showReceipt('#PR-2024-081', 'Mendoza V., Carlos Javier', 'Robótica Industrial: Control Cinemático', 'A tiempo')" title="Ver Comprobante" type="button">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="openDetalleModal({folio:'#PR-2024-081', prestatario:'Mendoza V., Carlos Javier', matricula:'19050412', tipo:'Docente', carrera:'Ing. Mecatrónica', correo:'carlos.mendoza@monclova.tecnm.mx', folioAcervo:'#2041', titulo:'Robótica Industrial: Control Cinemático', autor:'Fu, González &amp; Lee • McGraw-Hill', dewey:'629.892', cutter:'.M45r', ubicacion:'Estante M-02 / Pasillo 1 (Campus Monclova)', fechaSalida:'04/Oct/2024', fechaLimite:'14/Oct/2024', fechaEntrega:'12/Oct/2024', cumplimiento:'A tiempo', observaciones:'Ejemplar devuelto 2 días antes de la fecha límite programada en óptimas condiciones físicas. Acervo verificado e integrado a catálogo OPAC.'})" title="Detalle del Préstamo" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 3: Folio 080 -->
+<tr class="hover:bg-surface-container-low dark:hover:bg-[#142034] transition-colors">
+<td class="py-3.5 px-4 font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed">
+                #PR-2024-080
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col min-w-0">
+<span class="font-bold text-on-surface dark:text-slate-100">Investigación de Operaciones Avanzada</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest dark:bg-[#1c2a42] text-[10px] font-citation-code font-semibold">Folio #0894</span>
+<span class="text-on-surface-variant dark:text-slate-400 text-[11px]">658.403 .G65i</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface dark:text-slate-100">Gómez H., Andrea Sofía</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant dark:text-slate-400">
+<span>Mat: 21050993</span>
+<span>•</span>
+<span class="text-secondary dark:text-secondary-fixed font-semibold">Alumno</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-medium">12/Oct/2024</td>
+<td class="py-3.5 px-4 font-bold text-primary dark:text-slate-100">12/Oct/2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D1FAE5] dark:bg-[#0C3825] border border-[#A7F3D0] dark:border-[#15803D] text-[#065F46] dark:text-[#6EE7B7] text-label-sm font-label-sm font-bold shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] dark:bg-[#4ADE80]"></span>A tiempo</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="showReceipt('#PR-2024-080', 'Gómez H., Andrea Sofía', 'Investigación de Operaciones Avanzada', 'A tiempo')" title="Ver Comprobante" type="button">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="openDetalleModal({folio:'#PR-2024-080', prestatario:'Gómez H., Andrea Sofía', matricula:'21050993', tipo:'Alumno', carrera:'Ing. Industrial', correo:'andrea.gomez@monclova.tecnm.mx', folioAcervo:'#0894', titulo:'Investigación de Operaciones Avanzada', autor:'Hamdy A. Taha • Pearson Educación', dewey:'658.403', cutter:'.G65i', ubicacion:'Estante I-07 / Pasillo 3 (Campus Monclova)', fechaSalida:'05/Oct/2024', fechaLimite:'12/Oct/2024', fechaEntrega:'12/Oct/2024', cumplimiento:'A tiempo', observaciones:'Recepción efectuada el día exacto de vencimiento. Libro revisado sin marcas ni mutilaciones. Estatus de prestatario liberado.'})" title="Detalle del Préstamo" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 4: Folio 079 -->
+<tr class="hover:bg-surface-container-low dark:hover:bg-[#142034] transition-colors">
+<td class="py-3.5 px-4 font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed">
+                #PR-2024-079
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col min-w-0">
+<span class="font-bold text-on-surface dark:text-slate-100">Termodinámica para Ingenieros Químicos</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest dark:bg-[#1c2a42] text-[10px] font-citation-code font-semibold">Folio #0512</span>
+<span class="text-on-surface-variant dark:text-slate-400 text-[11px]">536.7 .S62t</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface dark:text-slate-100">Navarro P., Roberto</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant dark:text-slate-400">
+<span>Mat: 18051104</span>
+<span>•</span>
+<span class="text-secondary dark:text-secondary-fixed font-semibold">Alumno</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-medium">10/Oct/2024</td>
+<td class="py-3.5 px-4 font-bold text-primary dark:text-slate-100">11/Oct/2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Con retraso (1 día)
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="showReceipt('#PR-2024-079', 'Navarro P., Roberto', 'Termodinámica para Ingenieros Químicos', 'Con retraso (1 día)')" title="Ver Comprobante" type="button">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="openDetalleModal({folio:'#PR-2024-079', prestatario:'Navarro P., Roberto', matricula:'18051104', tipo:'Alumno', carrera:'Ing. Química', correo:'roberto.navarro@monclova.tecnm.mx', folioAcervo:'#0512', titulo:'Termodinámica para Ingenieros Químicos', autor:'Smith, Van Ness &amp; Abbott • McGraw-Hill', dewey:'536.7', cutter:'.S62t', ubicacion:'Estante Q-01 / Pasillo 4 (Campus Monclova)', fechaSalida:'03/Oct/2024', fechaLimite:'10/Oct/2024', fechaEntrega:'11/Oct/2024', cumplimiento:'Con retraso (1 día)', observaciones:'Mora de 24 horas registrada. Se expide amonestación preventiva en kardex del prestatario según normativa interna de biblioteca.'})" title="Detalle del Préstamo" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 5: Folio 078 -->
+<tr class="hover:bg-surface-container-low dark:hover:bg-[#142034] transition-colors">
+<td class="py-3.5 px-4 font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed">
+                #PR-2024-078
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col min-w-0">
+<span class="font-bold text-on-surface dark:text-slate-100">Contabilidad de Costos y Presupuestos</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest dark:bg-[#1c2a42] text-[10px] font-citation-code font-semibold">Folio #3108</span>
+<span class="text-on-surface-variant dark:text-slate-400 text-[11px]">657.42 .H67c</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface dark:text-slate-100">Villarreal D., Gabriela</span>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant dark:text-slate-400">
+<span>Nom: ADM-044</span>
+<span>•</span>
+<span class="text-on-surface-variant dark:text-slate-400 font-bold">Administrativo</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-medium">11/Oct/2024</td>
+<td class="py-3.5 px-4 font-bold text-primary dark:text-slate-100">11/Oct/2024</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D1FAE5] dark:bg-[#0C3825] border border-[#A7F3D0] dark:border-[#15803D] text-[#065F46] dark:text-[#6EE7B7] text-label-sm font-label-sm font-bold shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] dark:bg-[#4ADE80]"></span>A tiempo</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="showReceipt('#PR-2024-078', 'Villarreal D., Gabriela', 'Contabilidad de Costos y Presupuestos', 'A tiempo')" title="Ver Comprobante" type="button">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-primary dark:text-slate-400 dark:hover:text-secondary-fixed transition-colors" onclick="openDetalleModal({folio:'#PR-2024-078', prestatario:'Villarreal D., Gabriela', matricula:'ADM-044', tipo:'Administrativo', carrera:'Depto. Recursos Financieros', correo:'gabriela.villarreal@monclova.tecnm.mx', folioAcervo:'#3108', titulo:'Contabilidad de Costos y Presupuestos', autor:'Horngren, Datar &amp; Rajan • Pearson', dewey:'657.42', cutter:'.H67c', ubicacion:'Estante C-03 / Pasillo 2 (Campus Monclova)', fechaSalida:'04/Oct/2024', fechaLimite:'11/Oct/2024', fechaEntrega:'11/Oct/2024', cumplimiento:'A tiempo', observaciones:'Devolución puntual y registro sin adeudos en almacén general. Documento reintegrado satisfactoriamente al acervo institucional.'})" title="Detalle del Préstamo" type="button">
+<span class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Paginación Centrada -->
+<div class="w-full pt-space-xs flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">
+          Mostrando <strong>1 - 5</strong> de <strong>48</strong> registros de devolución
+        </span>
+<nav aria-label="Paginación de tabla" class="flex items-center gap-1 self-center">
+<button class="p-2 rounded-lg bg-surface dark:bg-[#162236] text-on-surface-variant hover:text-primary dark:text-slate-400 transition-colors shadow-xs" title="Anterior" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-xs" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface dark:bg-[#162236] hover:bg-surface-container text-on-surface dark:text-slate-300 font-label-sm text-label-sm font-medium transition-colors shadow-xs" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface dark:bg-[#162236] hover:bg-surface-container text-on-surface dark:text-slate-300 font-label-sm text-label-sm font-medium transition-colors shadow-xs" type="button">3</button>
+<span class="px-1 text-on-surface-variant dark:text-slate-500 font-body-sm text-body-sm">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface dark:bg-[#162236] hover:bg-surface-container text-on-surface dark:text-slate-300 font-label-sm text-label-sm font-medium transition-colors shadow-xs" type="button">10</button>
+<button class="p-2 rounded-lg bg-surface dark:bg-[#162236] text-on-surface-variant hover:text-primary dark:text-slate-400 transition-colors shadow-xs" title="Siguiente" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</nav>
+</div>
+</section>
+</div>
+<!-- Modal Interactivo: Comprobante Oficial de Devolución -->
+<dialog class="rounded-2xl p-0 bg-transparent backdrop:bg-primary/45 backdrop:backdrop-blur-sm max-w-lg w-full m-auto shadow-2xl" id="receiptModal">
+<div class="bg-surface-container-lowest dark:bg-[#121c2d] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-primary/10">
+<div class="bg-primary text-on-primary p-space-md flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-primary">Comprobante de Devolución</h3>
+</div>
+<button class="text-on-primary/80 hover:text-on-primary" onclick="document.getElementById('receiptModal').close()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="p-4 rounded-xl bg-surface dark:bg-[#0e1726] flex flex-col gap-2 shadow-inner">
+<div class="flex justify-between items-center border-b border-surface-container-high/40 pb-2">
+<span class="text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm uppercase">Folio de Préstamo</span>
+<span class="font-citation-code text-citation-code font-bold text-primary dark:text-secondary-fixed" id="modalFolio">#PR-2024-082</span>
+</div>
+<div class="flex justify-between items-center border-b border-surface-container-high/40 pb-2">
+<span class="text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm uppercase">Prestatario</span>
+<span class="font-bold text-on-surface dark:text-slate-100 text-right" id="modalBorrower">Castillo R., Lucía Fernanda</span>
+</div>
+<div class="flex justify-between items-center border-b border-surface-container-high/40 pb-2">
+<span class="text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm uppercase">Obra Ingresada</span>
+<span class="font-medium text-on-surface dark:text-slate-200 text-right" id="modalBook">Estructura de Datos con C++</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant dark:text-slate-400 font-label-sm text-label-sm uppercase">Estatus Registrado</span>
+<span class="font-bold text-error" id="modalStatus">Con retraso (3 días)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 text-center">
+          El ejemplar ha sido verificado físicamente y el estatus se encuentra actualizado en el inventario.
+        </p>
+<div class="flex items-center justify-end gap-3 pt-space-xs">
+<button class="px-4 py-2 rounded-lg bg-surface-container dark:bg-[#1a253a] text-on-surface dark:text-slate-200 font-label-md text-label-md" onclick="document.getElementById('receiptModal').close()" type="button">Cerrar</button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center gap-1.5 shadow-md" onclick="printReceipt()" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Imprimir Boleto</span>
+</button>
+</div>
+</div>
+</div>
+</dialog><dialog id="detalleDevolucionModal" class="rounded-2xl p-0 bg-transparent backdrop:bg-primary/45 backdrop:backdrop-blur-sm max-w-2xl w-full m-auto shadow-2xl transition-all">
+  <div class="bg-surface-container-lowest dark:bg-[#121c2d] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-primary/10">
+    <!-- Header TecNM Navy -->
+    <div class="bg-[#1B396A] text-white p-space-md px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-tecnm-gold flex items-center justify-center text-tecnm-imperial shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[24px] text-tecnm-imperial">find_in_page</span>
+        </div>
+        <div class="flex flex-col">
+          <h3 class="font-headline-sm text-headline-sm font-bold text-white leading-tight">Detalle de Registro de Devolución</h3>
+          <p class="font-body-sm text-[12px] text-[#A7C2E8]">Auditoría y Consulta de Préstamo Concluido</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeDetalleModal()" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors" title="Cerrar">
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </button>
+    </div>
+    
+    <!-- Modal Body Content -->
+    <div class="p-6 flex flex-col gap-4 max-h-[80vh] overflow-y-auto text-on-surface dark:text-slate-100">
+      <!-- Folio Banner -->
+      <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface dark:bg-[#0e1726] border border-surface-container-high/40">
+        <div class="flex items-center gap-2">
+          <span class="font-label-sm uppercase tracking-wider text-on-surface-variant dark:text-slate-400 font-semibold">Folio Préstamo:</span>
+          <span class="font-citation-code font-bold text-lg text-primary dark:text-secondary-fixed" id="detModalFolio">#PR-2024-082</span>
+        </div>
+        <div id="detModalBadgeWrapper">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-bold shadow-xs" id="detModalBadge">
+            <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+            <span id="detModalBadgeText">Con retraso (3 días)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Bento 2-Col: Ejemplar & Prestatario -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Datos del Ejemplar -->
+        <div class="bg-surface dark:bg-[#0e1726] rounded-xl p-4 flex flex-col gap-2.5 border border-surface-container-high/40">
+          <div class="flex items-center justify-between border-b border-surface-container-high/40 pb-2">
+            <span class="font-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">menu_book</span> Datos del Ejemplar
+            </span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-citation-code font-semibold bg-primary-container text-on-primary" id="detModalAcervo">Folio #1269</span>
+          </div>
+          <div>
+            <h4 class="font-headline-sm text-sm font-bold text-primary dark:text-slate-100 leading-snug" id="detModalTitulo">Estructura de Datos con C++</h4>
+            <p class="font-body-sm text-[12px] text-on-surface-variant dark:text-slate-400 mt-0.5" id="detModalAutor">D.S. Malik • Cengage Learning</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+            <div class="p-2 rounded bg-surface-container-lowest dark:bg-[#162236]">
+              <span class="text-[10px] uppercase font-semibold text-on-surface-variant dark:text-slate-400 block">Dewey</span>
+              <span class="font-citation-code font-bold text-on-surface dark:text-slate-200" id="detModalDewey">005.133</span>
+            </div>
+            <div class="p-2 rounded bg-surface-container-lowest dark:bg-[#162236]">
+              <span class="text-[10px] uppercase font-semibold text-on-surface-variant dark:text-slate-400 block">Cutter</span>
+              <span class="font-citation-code font-bold text-on-surface dark:text-slate-200" id="detModalCutter">.T292e</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11.5px] text-on-surface-variant dark:text-slate-300 pt-0.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary dark:text-secondary-fixed">shelves</span>
+            <span>Ubicación: <strong id="detModalUbicacion">Estante B-04 / Pasillo 2 (Campus Monclova)</strong></span>
+          </div>
+        </div>
+
+        <!-- Datos del Prestatario -->
+        <div class="bg-surface dark:bg-[#0e1726] rounded-xl p-4 flex flex-col gap-2.5 border border-surface-container-high/40">
+          <div class="flex items-center justify-between border-b border-surface-container-high/40 pb-2">
+            <span class="font-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">person</span> Prestatario
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-secondary-container text-on-secondary-container" id="detModalTipoUsuario">Alumno</span>
+          </div>
+          <div>
+            <h4 class="font-headline-sm text-sm font-bold text-on-surface dark:text-slate-100" id="detModalNombre">Castillo R., Lucía Fernanda</h4>
+            <div class="flex items-center gap-1.5 text-[12px] text-on-surface-variant dark:text-slate-400 mt-0.5">
+              <span>Matrícula:</span>
+              <span class="font-citation-code font-semibold text-primary dark:text-secondary-fixed" id="detModalMatricula">20051280</span>
+            </div>
+          </div>
+          <div class="p-2 rounded bg-surface-container-lowest dark:bg-[#162236] text-xs flex flex-col gap-0.5">
+            <span class="text-[10px] uppercase font-semibold text-on-surface-variant dark:text-slate-400">Carrera / Depto</span>
+            <span class="font-semibold text-on-surface dark:text-slate-200" id="detModalCarrera">Ing. Gestión Empresarial</span>
+          </div>
+          <div class="text-[11.5px] text-on-surface-variant dark:text-slate-400 truncate">
+            <span>Correo: <span class="font-citation-code text-on-surface dark:text-slate-300" id="detModalCorreo">lucia.castillo@monclova.tecnm.mx</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cronograma de Fechas y Auditoría -->
+      <div class="bg-surface dark:bg-[#0e1726] rounded-xl p-4 flex flex-col gap-3 border border-surface-container-high/40">
+        <span class="font-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">event_available</span> Cronograma y Fechas de Devolución
+        </span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] flex flex-col">
+            <span class="text-[10.5px] text-on-surface-variant dark:text-slate-400 uppercase font-medium">Fecha de Salida</span>
+            <span class="font-citation-code font-semibold text-on-surface dark:text-slate-200 pt-0.5" id="detModalFechaSalida">02/Oct/2024</span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] flex flex-col">
+            <span class="text-[10.5px] text-on-surface-variant dark:text-slate-400 uppercase font-medium">Fecha Límite</span>
+            <span class="font-citation-code font-bold text-primary dark:text-secondary-fixed pt-0.5" id="detModalFechaLimite">09/Oct/2024</span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-surface-container-lowest dark:bg-[#162236] flex flex-col">
+            <span class="text-[10.5px] text-on-surface-variant dark:text-slate-400 uppercase font-medium">Fecha Recepción Real</span>
+            <span class="font-citation-code font-bold text-on-surface dark:text-slate-100 pt-0.5" id="detModalFechaEntrega">12/Oct/2024</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-surface-container-high/40 text-xs text-on-surface-variant dark:text-slate-400">
+          
+          
+        </div>
+      </div>
+
+      <!-- Observaciones / Estado -->
+      <div class="p-3.5 rounded-xl bg-surface-container dark:bg-[#19253b] text-xs flex flex-col gap-1 border border-surface-container-high/40">
+        <span class="font-semibold uppercase text-[10.5px] text-on-surface-variant dark:text-slate-400 tracking-wider">Observaciones del Registro</span>
+        <p class="text-on-surface dark:text-slate-200 leading-relaxed" id="detModalObservaciones">Entrega recibida con 3 días hábiles de mora. Aplica suspensión administrativa temporal de préstamos a domicilio de acuerdo al Art. 42 del Reglamento Bibliotecario TecNM.</p>
+      </div>
+    </div>
+
+    <!-- Modal Footer Actions -->
+    <div class="bg-surface-container-low dark:bg-[#0b1320] px-6 py-3.5 flex items-center justify-end gap-3 border-t border-surface-container-high/40">
+      <button type="button" onclick="closeDetalleModal()" class="px-4 py-2 rounded-lg bg-surface dark:bg-[#182337] hover:bg-surface-container text-on-surface dark:text-slate-300 font-label-md text-sm font-medium transition-all shadow-xs">
+        Cerrar
+      </button>
+      <button type="button" onclick="imprimirDetalleModal()" class="px-5 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-sm font-bold flex items-center gap-2 shadow-md transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[18px] text-secondary-fixed">print</span>
+        <span>Imprimir Ficha</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+<script>
+function openDetalleModal(data) {
+  if (!data) return;
+  document.getElementById('detModalFolio').textContent = data.folio || '#PR-2024-000';
+  document.getElementById('detModalTitulo').textContent = data.titulo || 'Obra no especificada';
+  document.getElementById('detModalAutor').textContent = data.autor || 'Autor institucional';
+  document.getElementById('detModalAcervo').textContent = 'Folio ' + (data.folioAcervo || '#0000');
+  document.getElementById('detModalDewey').textContent = data.dewey || '---.---';
+  document.getElementById('detModalCutter').textContent = data.cutter || '.---';
+  document.getElementById('detModalUbicacion').textContent = data.ubicacion || 'Estantería General';
+  document.getElementById('detModalNombre').textContent = data.prestatario || 'Prestatario';
+  document.getElementById('detModalMatricula').textContent = data.matricula || '--------';
+  document.getElementById('detModalTipoUsuario').textContent = data.tipo || 'Alumno';
+  document.getElementById('detModalCarrera').textContent = data.carrera || 'Carrera / Depto';
+  document.getElementById('detModalCorreo').textContent = data.correo || 'biblioteca@monclova.tecnm.mx';
+  document.getElementById('detModalFechaSalida').textContent = data.fechaSalida || '--/---/----';
+  document.getElementById('detModalFechaLimite').textContent = data.fechaLimite || '--/---/----';
+  document.getElementById('detModalFechaEntrega').textContent = data.fechaEntrega || '--/---/----';
+  document.getElementById('detModalObservaciones').textContent = data.observaciones || 'Sin observaciones registradas.';
+
+  // Badges & styling
+  const badge = document.getElementById('detModalBadge');
+  const badgeText = document.getElementById('detModalBadgeText');
+  if (data.cumplimiento && data.cumplimiento.includes('retraso')) {
+    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-bold shadow-xs';
+    badge.querySelector('span:first-child').className = 'w-1.5 h-1.5 rounded-full bg-error';
+    badgeText.textContent = data.cumplimiento;
+  } else {
+    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D1FAE5] dark:bg-[#0C3825] border border-[#A7F3D0] dark:border-[#15803D] text-[#065F46] dark:text-[#6EE7B7] text-label-sm font-bold shadow-xs';
+    badge.querySelector('span:first-child').className = 'w-1.5 h-1.5 rounded-full bg-[#22C55E] dark:bg-[#4ADE80]';
+    badgeText.textContent = data.cumplimiento || 'A tiempo';
+  }
+
+  const dlg = document.getElementById('detalleDevolucionModal');
+  if (dlg) dlg.showModal();
+}
+
+function closeDetalleModal() {
+  const dlg = document.getElementById('detalleDevolucionModal');
+  if (dlg) dlg.close();
+}
+
+function imprimirDetalleModal() {
+  if (typeof showToast === 'function') {
+    showToast('Generando ficha técnica de auditoría para impresión...', 'info');
+  }
+  setTimeout(() => {
+    closeDetalleModal();
+  }, 600);
+}
+
+// Backdrop click to close
+document.getElementById('detalleDevolucionModal')?.addEventListener('click', (e) => {
+  const dlg = document.getElementById('detalleDevolucionModal');
+  if (e.target === dlg) closeDetalleModal();
+});
+</script>
+</div>
+<script>
+  // Evaluador dinámico de cumplimiento según fechas
+  function evaluateCompliance() {
+    const returnDateVal = document.getElementById('returnDateInput').value;
+    const badgeContainer = document.getElementById('complianceBadgeContainer');
+    const badgeDot = document.getElementById('complianceDot');
+    const badgeText = document.getElementById('complianceText');
+    const badgeDetail = document.getElementById('complianceDetail');
+
+    if (!returnDateVal) return;
+
+    // Fecha límite de referencia actual: 2024-10-09
+    const dueDate = new Date('2024-10-09T00:00:00');
+    const returnDate = new Date(returnDateVal + 'T00:00:00');
+
+    const diffTime = returnDate.getTime() - dueDate.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays > 0) {
+      // Con Retraso
+      badgeContainer.className = "p-3 rounded-xl bg-error-container text-on-error-container shadow-xs flex flex-col gap-1 transition-all";
+      badgeDot.className = "w-3 h-3 rounded-full bg-error shrink-0 animate-ping";
+      badgeText.className = "font-headline-sm text-label-lg font-bold text-error";
+      badgeText.textContent = `Con retraso de ${diffDays} día${diffDays > 1 ? 's' : ''}`;
+      badgeDetail.textContent = "Corresponde sanción administrativa temporal conforme al reglamento.";
+    } else {
+      // A Tiempo
+      badgeContainer.className = "p-3 rounded-xl bg-tertiary-container/20 text-tertiary-fixed-dim shadow-xs flex flex-col gap-1 transition-all";
+      badgeDot.className = "w-3 h-3 rounded-full bg-tertiary-fixed-dim shrink-0";
+      badgeText.className = "font-headline-sm text-label-lg font-bold text-tertiary-fixed-dim";
+      badgeText.textContent = "A tiempo (Dentro del plazo oficial)";
+      badgeDetail.textContent = "Préstamo en orden. Prestatario sin observaciones ni penalizaciones.";
+    }
+  }
+
+  // Carga de presets de préstamos rápidos
+  function loadLoanPreset(folio, borrower, mat, career, type, bookFolio, title, dewey, cutter, issued, due, realReturn) {
+    document.getElementById('searchLoanInput').value = folio;
+    document.getElementById('activeLoanTag').textContent = folio;
+    document.getElementById('bookFolioBadge').textContent = 'Folio: ' + bookFolio;
+    document.getElementById('bookTitle').textContent = title;
+    document.getElementById('deweyCode').textContent = dewey;
+    document.getElementById('cutterCode').textContent = cutter;
+    document.getElementById('borrowerTypeBadge').textContent = type;
+    document.getElementById('borrowerName').textContent = borrower;
+    document.getElementById('borrowerId').textContent = mat;
+    document.getElementById('borrowerCareer').textContent = career;
+    
+    // Formatear fechas
+    document.getElementById('dateIssued').textContent = formatDateDisplay(issued);
+    document.getElementById('dateDue').textContent = formatDateDisplay(due);
+    document.getElementById('returnDateInput').value = realReturn;
+
+    evaluateCompliance();
+
+    if (typeof showToast === 'function') {
+      showToast(`Préstamo ${folio} cargado exitosamente`, 'info');
+    }
+  }
+
+  function formatDateDisplay(dateStr) {
+    const parts = dateStr.split('-');
+    const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    return `${parts[2]}/${months[parseInt(parts[1], 10) - 1]}/${parts[0]}`;
+  }
+
+  function clearSearchInput() {
+    document.getElementById('searchLoanInput').value = '';
+    document.getElementById('searchLoanInput').focus();
+  }
+
+  function triggerSearch() {
+    const val = document.getElementById('searchLoanInput').value.trim();
+    if (!val) {
+      if (typeof showToast === 'function') {
+        showToast('Ingrese un Folio o Matrícula válida', 'error');
+      }
+      return;
+    }
+    if (typeof showToast === 'function') {
+      showToast(`Búsqueda ejecutada para: ${val}`, 'info');
+    }
+  }
+
+  function resetLoanSummary() {
+    document.getElementById('searchLoanInput').value = '';
+    document.getElementById('activeLoanTag').textContent = '#PR-PENDIENTE';
+    document.getElementById('bookFolioBadge').textContent = 'Folio: #----';
+    document.getElementById('bookTitle').textContent = 'Seleccione o busque un préstamo';
+    document.getElementById('deweyCode').textContent = '---.---';
+    document.getElementById('cutterCode').textContent = '.---';
+    document.getElementById('borrowerTypeBadge').textContent = 'General';
+    document.getElementById('borrowerName').textContent = 'Sin datos asignados';
+    document.getElementById('borrowerId').textContent = '--------';
+    document.getElementById('borrowerCareer').textContent = 'Sin registrar';
+    document.getElementById('dateIssued').textContent = '--/---/----';
+    document.getElementById('dateDue').textContent = '--/---/----';
+    
+    const badgeContainer = document.getElementById('complianceBadgeContainer');
+    badgeContainer.className = "p-3 rounded-xl bg-surface-container dark:bg-[#162236] shadow-xs flex flex-col gap-1 transition-all";
+    document.getElementById('complianceDot').className = "w-3 h-3 rounded-full bg-slate-400 shrink-0";
+    document.getElementById('complianceText').className = "font-headline-sm text-label-lg font-bold text-on-surface-variant dark:text-slate-300";
+    document.getElementById('complianceText').textContent = "Esperando préstamo";
+    document.getElementById('complianceDetail').textContent = "Seleccione un folio para calcular el cumplimiento.";
+    
+    if (typeof showToast === 'function') {
+      showToast('Formulario restablecido', 'info');
+    }
+  }
+
+  function confirmReturnProcess() {
+    const folio = document.getElementById('activeLoanTag').textContent;
+    if (folio === '#PR-PENDIENTE') {
+      if (typeof showToast === 'function') {
+        showToast('Debe cargar un préstamo antes de procesar la devolución', 'error');
+      }
+      return;
+    }
+
+    if (typeof showToast === 'function') {
+      showToast(`Devolución de ${folio} confirmada con éxito. Ejemplar reintegrado al acervo.`, 'success');
+    }
+
+    // Abre el comprobante
+    const borrower = document.getElementById('borrowerName').textContent;
+    const title = document.getElementById('bookTitle').textContent;
+    const status = document.getElementById('complianceText').textContent;
+    showReceipt(folio, borrower, title, status);
+  }
+
+  function showReceipt(folio, borrower, book, status) {
+    document.getElementById('modalFolio').textContent = folio;
+    document.getElementById('modalBorrower').textContent = borrower;
+    document.getElementById('modalBook').textContent = book;
+    
+    const modalStatus = document.getElementById('modalStatus');
+    modalStatus.textContent = status;
+    if (status.includes('retraso')) {
+      modalStatus.className = "font-bold text-error";
+    } else {
+      modalStatus.className = "font-bold text-tertiary-fixed-dim";
+    }
+
+    document.getElementById('receiptModal').showModal();
+  }
+
+  function showDetailModal(folio) {
+    if (typeof showToast === 'function') {
+      showToast(`Consultando expediente histórico de ${folio}`, 'info');
+    }
+  }
+
+  function printReceipt() {
+    if (typeof showToast === 'function') {
+      showToast('Enviando comprobante a impresora institucional...', 'info');
+    }
+    setTimeout(() => {
+      document.getElementById('receiptModal').close();
+    }, 600);
+  }
+
+  function setFilterPeriod(period, btn) {
+    const buttons = document.querySelectorAll('.filter-period-btn');
+    buttons.forEach(b => {
+      b.className = "filter-period-btn px-3 py-1.5 rounded-md font-label-md text-label-md font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface transition-all";
+    });
+    btn.className = "filter-period-btn px-3 py-1.5 rounded-md font-label-md text-label-md font-semibold bg-surface-container-lowest dark:bg-[#121c2d] text-primary dark:text-secondary-fixed shadow-xs transition-all";
+
+    if (typeof showToast === 'function') {
+      showToast(`Filtrando devoluciones por: ${period.toUpperCase()}`, 'info');
+    }
+  }
+
+  function exportLogModal() {
+    if (typeof showToast === 'function') {
+      showToast('Exportando bitácora en formato CSV institucional...', 'info');
+    }
+  }
+
+  // Inicialización de evaluación al cargar
+  document.addEventListener('DOMContentLoaded', () => {
+    evaluateCompliance();
+  });
+</script></main>
+</div>
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toastContainer"></div>
+<script>
+function toggleDarkMode() {
+  const htmlEl = document.documentElement;
+  const isDark = htmlEl.classList.toggle('dark');
+  const icon = document.getElementById('themeToggleIcon');
+  const label = document.getElementById('themeToggleLabel');
+
+  if (isDark) {
+    if (icon) {
+      icon.textContent = 'light_mode';
+      icon.classList.remove('text-tecnm-gold');
+      icon.classList.add('text-amber-300');
+    }
+    if (label) label.textContent = 'Modo Claro';
+    showToast('Modo Oscuro activado', 'info');
+  } else {
+    if (icon) {
+      icon.textContent = 'dark_mode';
+      icon.classList.remove('text-amber-300');
+      icon.classList.add('text-tecnm-gold');
+    }
+    if (label) label.textContent = 'Modo Oscuro';
+    showToast('Modo Claro activado', 'info');
+  }
+}
+function toggleTheme() {
+  toggleDarkMode();
+}
+function toggleThemeMode() {
+  toggleDarkMode();
+}
+</script>
+
+
+
+
+
+
+
+</body></html>

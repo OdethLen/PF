@@ -1,0 +1,1752 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><style>
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+}
+::-webkit-scrollbar { display: none; }
+
+.book-stage {
+  perspective: 750px;
+}
+.book-cover-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: rotateY(-8deg) rotateX(2deg);
+}
+.book-card:hover .book-cover-3d {
+  transform: rotateY(-14deg) rotateX(3deg) translateY(-4px) scale(1.02);
+  box-shadow: 10px 14px 22px -4px rgba(15, 37, 72, 0.35), 0 0 12px -2px rgba(197, 160, 89, 0.3);
+}
+.book-spine-lighting {
+  background: linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 4%, rgba(0,0,0,0.38) 7%, transparent 16%);
+}
+.gold-foil-text {
+  background: linear-gradient(135deg, #FFF3D6 0%, #D8B168 45%, #FBF0D9 70%, #9B752A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tecnm-blue":"#1B396A","tecnm-blue-hover":"#244B88","tecnm-imperial":"#0F2548","tecnm-gold":"#C5A059","tecnm-gold-light":"#ecd49c","slate-bg":"#F4F6F9","carbon":"#1E293B","slate-steel":"#64748B","slate-border":"#E2E8F0"},"fontFamily":{"headline":["Plus Jakarta Sans","sans-serif"],"body":["Inter","sans-serif"]}}}};</script></head><body class="bg-slate-bg font-body text-carbon min-h-screen antialiased selection:bg-tecnm-gold/30 selection:text-tecnm-imperial">
+<!-- Fixed Sidebar (288px / w-72) -->
+<aside class="fixed left-0 top-0 bottom-0 w-72 bg-tecnm-imperial text-white z-40 flex flex-col justify-between p-6 shadow-xl border-r border-[#1B396A]/40">
+<div class="flex flex-col gap-6">
+<!-- Brand / Header -->
+<div class="flex items-center gap-3 pb-5 border-b border-white/10">
+<div class="w-11 h-11 rounded-xl bg-tecnm-gold flex items-center justify-center text-tecnm-imperial font-headline font-extrabold shadow-md shrink-0">
+<span class="material-symbols-outlined text-[26px] text-tecnm-imperial">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline text-lg font-bold text-white leading-tight tracking-tight">Tec Monclova</span>
+<span class="text-[10px] text-[#A7C2E8] uppercase tracking-wider font-semibold">TecNM • Sistema Bibliotecario</span>
+</div>
+</div>
+<!-- Section Label -->
+<div class="px-2">
+<span class="text-[11px] text-[#8EAED8] uppercase tracking-widest font-bold">Módulos de Gestión</span>
+</div>
+<!-- Navigation links -->
+<nav class="flex flex-col gap-1.5">
+<a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg transition-all bg-tecnm-blue text-white font-medium shadow-sm border-l-4 border-tecnm-gold" href="#">
+<span class="material-symbols-outlined text-[20px] text-tecnm-gold">shelves</span>
+<span class="text-sm font-semibold">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-[#8EAED8]">sync_alt</span>
+<span>Circulación y Préstamos</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:bg-[#1B396A]/60 hover:text-white transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-[#8EAED8]">checklist</span>
+<span>Registro de Asistencia</span>
+</a>
+</nav>
+</div>
+<!-- User Info Footer -->
+<div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#1B396A] flex items-center justify-center text-white border border-white/20 shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px] text-tecnm-gold">person</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-xs font-semibold text-white truncate">Lic. M. Rodríguez</span>
+<span class="text-[10.5px] text-[#A7C2E8] truncate">Administradora del Sistema</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-[#8EAED8] text-xs pt-1 px-1">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> En línea</span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-white transition-colors" title="Cerrar sesión">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Container -->
+<div class="pl-72 flex flex-col min-h-screen bg-slate-bg">
+<main class="w-full flex-1 bg-slate-bg pb-12">
+<!-- Top Hero Banner Section -->
+<section class="relative w-full bg-gradient-to-r from-tecnm-blue via-[#17325D] to-tecnm-imperial px-8 pt-7 pb-7 text-white shadow-md">
+<div class="max-w-[1720px] mx-auto flex flex-col gap-4">
+<!-- Header texts -->
+<div class="flex flex-col gap-1 max-w-4xl">
+<span class="text-xs font-medium text-white/70 tracking-wide">Módulo de Bibliotecarios</span>
+<div class="flex flex-wrap items-baseline gap-2.5 mt-0.5">
+<h1 class="font-headline text-[32px] font-extrabold text-white tracking-tight leading-none">
+              Biblioteca
+            </h1>
+<span class="font-headline text-[24px] font-bold text-tecnm-gold tracking-wide">
+              Tec Monclova
+            </span>
+</div>
+<p class="text-xs text-[#C3D5F5] max-w-3xl leading-relaxed mt-0.5">
+            Panel Administrativo de Control y Catalogación del Acervo Físico. Gestione estados de disponibilidad, control técnico de ejemplares, mantenimiento de volúmenes y fichas topográficas Dewey.
+          </p>
+</div>
+<!-- Search Box -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-2.5 text-carbon">
+<form class="flex flex-col sm:flex-row items-stretch gap-2.5" onsubmit="event.preventDefault(); filterBooks();">
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-xl pointer-events-none">search</span>
+<input class="w-full h-11 pl-11 pr-10 bg-white sm:bg-[#F8FAFC] text-carbon text-xs placeholder:text-[#94A3B8] rounded-lg border border-[#CBD5E1] focus:outline-none focus:ring-2 focus:ring-tecnm-blue focus:bg-white transition-all" id="searchKeyword" oninput="filterBooks()" placeholder="Buscar por título, autor, especialidad, código Dewey o ID de inventario..." type="text">
+<button class="absolute right-3 p-1 text-slate-400 hover:text-carbon rounded-full transition-colors" onclick="document.getElementById('searchKeyword').value=''; filterBooks();" title="Borrar búsqueda" type="button">
+<span class="material-symbols-outlined text-base">cancel</span>
+</button>
+</div>
+<button class="h-11 px-7 bg-tecnm-blue hover:bg-tecnm-blue-hover text-white text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 active:scale-[0.98]" type="submit">
+<span class="material-symbols-outlined text-tecnm-gold text-lg">search</span>
+<span>Buscar</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- 6 KPI Metric Cards -->
+<section class="w-full px-8 pt-6 pb-2">
+<div class="max-w-[1720px] mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- 1. Total -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-tecnm-blue/40 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#EBF3FF] text-tecnm-blue flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">menu_book</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricTotal">5,240</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">Total Ejemplares</span>
+  </div>
+</div>
+<!-- 2. Disponibles -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-emerald-400/50 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#D1FAE5] text-[#15803D] flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">check_circle</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricDisponibles">5,093</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">Disponibles</span>
+  </div>
+</div>
+<!-- 3. Prestados -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-blue-400/50 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#E0F2FE] text-[#1D4ED8] flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">sync_alt</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricPrestados">85</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">Prestados</span>
+  </div>
+</div>
+<!-- 4. En Reparación -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-amber-400/50 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">build_circle</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricReparacion">14</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">En Reparación</span>
+  </div>
+</div>
+<!-- 5. En Baja -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-rose-400/50 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">archive</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricBaja">6</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">En Baja</span>
+  </div>
+</div>
+<!-- 6. En Catálogo -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-border flex items-center gap-3.5 hover:border-purple-400/50 transition-all">
+  <div class="w-11 h-11 rounded-lg bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center shrink-0 shadow-sm">
+    <span class="material-symbols-outlined text-[24px]">auto_stories</span>
+  </div>
+  <div class="flex flex-col min-w-0">
+    <span class="font-headline text-[26px] font-bold text-carbon leading-none" id="metricCatalogo">48</span>
+    <span class="text-[11px] font-semibold text-slate-steel uppercase tracking-wider mt-1">En Catálogo</span>
+  </div>
+</div>
+</div>
+</section>
+<!-- Main Content & Catalog -->
+<section class="w-full px-8 py-5">
+<div class="max-w-[1720px] mx-auto flex flex-col gap-5">
+<!-- Action Bar: 3 Primary Buttons -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 w-full">
+<button class="h-11 px-5 bg-tecnm-blue hover:bg-tecnm-blue-hover text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]" onclick="openNewBookModal()">
+<span class="material-symbols-outlined text-[19px] text-tecnm-gold">add_circle</span>
+<span>+ Registrar Nuevo Ejemplar</span>
+</button>
+<button class="h-11 px-5 bg-tecnm-blue hover:bg-tecnm-blue-hover text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]" onclick="openModal('estanteModal')">
+<span class="material-symbols-outlined text-[19px] text-tecnm-gold">shelves</span>
+<span>+ Registrar Estante</span>
+</button>
+<button class="h-11 px-5 bg-tecnm-blue hover:bg-tecnm-blue-hover text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]" onclick="openModal('temasModal')">
+<span class="material-symbols-outlined text-[19px] text-tecnm-gold">label</span>
+<span>+ Registrar Temas</span>
+</button>
+</div>
+<!-- 12 Libros en cuadrícula responsiva de 4 columnas (sm:2, md:3, xl:4) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4" id="booksGridContainer">
+<!-- 1 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="1" data-status="disponible" onclick="openFichaModal(1)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4001</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#0c264d] via-[#001f47] to-[#04142d] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#d2a858] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#eed394]">functions</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[9px] leading-tight font-extrabold tracking-wider gold-foil-text">CÁLCULO</p>
+<p class="text-[6px] text-[#e0e8f8] tracking-tight mt-0.5">Trascendentes</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span class="font-semibold text-[#eed394]">Stewart</span><span>8ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Cálculo de una Variable y Trascendentes Tempranas</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> James Stewart, Daniel K. Clegg</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">8va Edición • Cengage Learning</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: QA303.2</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .S74 2023</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 1.1.1</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(1);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 2 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="2" data-status="prestado" onclick="openFichaModal(2)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E0F2FE] text-[#075985] border border-[#BFDBFE] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span> <span class="card-status-label">Prestado</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#3542</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#0c264d] via-[#001f47] to-[#04142d] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#d2a858] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#eed394]">code</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8.5px] leading-tight font-extrabold tracking-wider gold-foil-text">LENGUAJE C</p>
+<p class="text-[6px] text-[#cadbff] tracking-tight mt-0.5">Programación</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span class="font-semibold text-[#eed394]">K &amp; R</span><span>2ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">El Lenguaje de programación</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Kernichan / Ritchie</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">Acervo institucional TecNM Monclova</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: 005.13</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: K399L</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante A-1</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(2);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 3 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="3" data-status="disponible" onclick="openFichaModal(3)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4003</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#3b1900] via-[#241100] to-[#120800] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#e6aa3e] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-amber-300 font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-amber-300">local_fire_department</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8.5px] leading-tight font-extrabold tracking-wider gold-foil-text">SIDERURGIA</p>
+<p class="text-[6px] text-[#fcd8a2] tracking-tight mt-0.5">Metalurgia Acero</p>
+<div class="w-5 h-0.5 bg-amber-400 mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-amber-200 border-t border-white/15 pt-0.5 font-mono">
+<span>Avner</span><span>2ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Introducción a la Metalurgia Física</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Sidney H. Avner</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">Edición Especial Siderurgia</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: TN665</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .A86</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 2.1.4</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(3);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 4 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="4" data-status="catalogo" onclick="openFichaModal(4)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EDE9FE] text-[#5B21B6] border border-[#DDD6FE] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></span> <span class="card-status-label">En catálogo</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4004</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#121e3d] via-[#091326] to-[#040812] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#C5A059] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#a8c3f8] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#a8c3f8]">terminal</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8px] leading-tight font-extrabold tracking-wider gold-foil-text">ESTRUCTURAS</p>
+<p class="text-[6px] text-[#cadbff] tracking-tight mt-0.5">Python &amp; C++</p>
+<div class="w-5 h-0.5 bg-blue-400 mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-[#cadbff] border-t border-white/15 pt-0.5 font-mono">
+<span>Weiss</span><span>Pearson</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Estructuras de Datos y Algoritmos</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Mark Allen Weiss</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">4ta Edición 2024 • Software</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: QA76.73</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .W45</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 5.3.2</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(4);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 5 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="5" data-status="reparacion" onclick="openFichaModal(5)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#D97706]"></span> <span class="card-status-label">En reparación</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4005</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#101b3b] via-[#091024] to-[#02050f] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#C5A059] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#f5d99b]">memory</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8.5px] leading-tight font-extrabold tracking-wider gold-foil-text">CIRCUITOS</p>
+<p class="text-[6px] text-[#d6e3ff] tracking-tight mt-0.5">Ing. Eléctrica</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span>Hayt</span><span>9ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Análisis de Circuitos en Ingeniería Eléctrica</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> William H. Hayt • Jack E. Kemmerly</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">9na Edición (Redes y Señales)</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: TK454</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .H39 2023</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 3.1.2</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(5);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 6 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="6" data-status="baja" onclick="openFichaModal(6)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span> <span class="card-status-label">En proceso de baja</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4006</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#421b00] via-[#240e00] to-[#120700] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#e6a540] border-y border-r border-white/20 overflow-hidden opacity-90">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#ffd387] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#ffd387]">mode_heat</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[7.5px] leading-tight font-extrabold tracking-wider gold-foil-text">TERMODINÁMICA</p>
+<p class="text-[6px] text-[#fed699] tracking-tight mt-0.5">Ingenierías</p>
+<div class="w-5 h-0.5 bg-amber-400 mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-amber-200 border-t border-white/15 pt-0.5 font-mono">
+<span>Çengel</span><span>McGraw</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Termodinámica Técnica para Ingeniería</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Yunus A. Çengel • Michael Boles</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">9na Edición • Enfoque Ingenierías</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-rose-800 font-semibold bg-rose-50 px-1.5 py-0.5 rounded font-mono">Dewey: TJ265</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .C46 2022</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-rose-600">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 7.2.1</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(6);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 7 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="7" data-status="disponible" onclick="openFichaModal(7)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4007</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#021f47] via-[#01142e] to-[#000a17] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#C5A059] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#f5d99b]">blur_on</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[9px] leading-tight font-extrabold tracking-wider gold-foil-text">FÍSICA</p>
+<p class="text-[6px] text-[#d6e3ff] tracking-tight mt-0.5">Universitaria</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span>Young</span><span>14ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Física Universitaria con Física Moderna</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Hugh D. Young • Roger A. Freedman</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">14va Edición • Volúmenes 1 y 2</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: QC21.3</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .Y68 2023</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 1.2.4</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(7);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 8 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="8" data-status="disponible" onclick="openFichaModal(8)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4008</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#3b2a05] via-[#241a02] to-[#120d00] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#d2a858] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#eed394]">trending_up</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8.5px] leading-tight font-extrabold tracking-wider gold-foil-text">PROYECTOS</p>
+<p class="text-[6px] text-[#f2e1bd] tracking-tight mt-0.5">Inversión &amp; Planta</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-[#f2e1bd] border-t border-white/15 pt-0.5 font-mono">
+<span>Baca</span><span>7ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Evaluación de Proyectos de Inversión y Planta</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Gabriel Baca Urbina</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">7ma Edición • McGraw-Hill</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: HD69.P75</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .B33 2023</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 4.1.3</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(8);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 9 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="9" data-status="disponible" onclick="openFichaModal(9)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4009</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#003b35] via-[#042421] to-[#011413] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#d2a858] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#89f5e7] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#6bd8cb]">smart_toy</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8px] leading-tight font-extrabold tracking-wider gold-foil-text">I. ARTIFICIAL</p>
+<p class="text-[6px] text-[#eed394] tracking-tight mt-0.5">Enfoque Moderno</p>
+<div class="w-5 h-0.5 bg-[#89f5e7] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span class="font-semibold text-[#89f5e7]">Russell</span><span>3ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Inteligencia Artificial: Un Enfoque Moderno</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Stuart Russell &amp; Peter Norvig</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">3ra Edición • Pearson Educación</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: QA76.87</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .R87</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 3.2.1</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(9);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 10 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="10" data-status="prestado" onclick="openFichaModal(10)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E0F2FE] text-[#075985] border border-[#BFDBFE] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span> <span class="card-status-label">Prestado</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4010</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#0c264d] via-[#001f47] to-[#04142d] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#C5A059] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#ecd49c] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#eed394]">science</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[8.5px] leading-tight font-extrabold tracking-wider gold-foil-text">QUÍMICA</p>
+<p class="text-[6px] text-[#cadbff] tracking-tight mt-0.5">General &amp; Orgánica</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-white/80 border-t border-white/15 pt-0.5 font-mono">
+<span class="font-semibold text-[#ecd49c]">Chang</span><span>11ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Química General y Orgánica</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Raymond Chang</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">11va Edición • McGraw-Hill</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: QD31.3</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .C43</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 6.1.2</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(10);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 11 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="11" data-status="disponible" onclick="openFichaModal(11)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#15803D]"></span> <span class="card-status-label">Disponible</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4011</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#3b2a05] via-[#241a02] to-[#120d00] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#d2a858] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#f5d99b] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#eed394]">analytics</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[7.5px] leading-tight font-extrabold tracking-wider gold-foil-text">OPERACIONES</p>
+<p class="text-[6px] text-[#f2e1bd] tracking-tight mt-0.5">Optimización</p>
+<div class="w-5 h-0.5 bg-[#C5A059] mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-[#f2e1bd] border-t border-white/15 pt-0.5 font-mono">
+<span>Taha</span><span>9ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Investigación de Operaciones</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Hamdy A. Taha</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">9na Edición • Optimización e Industria</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: T57.6</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .T34</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 4.3.2</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(11);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 12 -->
+<div class="book-card group relative bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-slate-border hover:border-tecnm-gold/60 cursor-pointer flex flex-col justify-between transition-all" data-book-id="12" data-status="catalogo" onclick="openFichaModal(12)">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EDE9FE] text-[#5B21B6] border border-[#DDD6FE] flex items-center gap-1.5">
+<span class="card-status-dot w-1.5 h-1.5 rounded-full bg-[#7C3AED]"></span> <span class="card-status-label">En catálogo</span>
+</span>
+<span class="card-book-folio text-[11px] font-bold text-tecnm-blue bg-slate-100 px-2 py-0.5 rounded font-mono">#4012</span>
+</div>
+<div class="flex gap-3 items-start">
+<div class="book-stage shrink-0">
+<div class="book-cover-3d relative w-[72px] h-[106px] rounded-r-md rounded-l-[2px] shadow-sm bg-gradient-to-br from-[#121e3d] via-[#091326] to-[#040812] flex flex-col justify-between p-1.5 text-white border-l-4 border-l-[#C5A059] border-y border-r border-white/20 overflow-hidden">
+<div class="book-spine-lighting absolute inset-0 pointer-events-none z-20"></div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="text-[7px] font-bold tracking-widest text-[#a8c3f8] font-mono">ITSM</span>
+<span class="material-symbols-outlined text-[10px] text-[#a8c3f8]">memory</span>
+</div>
+<div class="relative z-10 my-auto text-center">
+<p class="font-headline text-[7.5px] leading-tight font-extrabold tracking-wider gold-foil-text">SISTEMAS DIG.</p>
+<p class="text-[6px] text-[#cadbff] tracking-tight mt-0.5">Lógica Digital</p>
+<div class="w-5 h-0.5 bg-blue-400 mx-auto mt-0.5 rounded-full"></div>
+</div>
+<div class="relative z-10 flex items-center justify-between text-[6px] text-[#cadbff] border-t border-white/15 pt-0.5 font-mono">
+<span>Tocci</span><span>10ª Ed.</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<h3 class="card-book-title font-headline text-[13px] leading-snug text-carbon group-hover:text-tecnm-blue line-clamp-2 transition-colors font-semibold">Sistemas Digitales: Principios y Aplicaciones</h3>
+<p class="card-book-author text-[11px] text-slate-steel mt-0.5 line-clamp-1"><span class="font-semibold text-carbon">Autor:</span> Ronald J. Tocci, Neal Widmer</p>
+<p class="card-book-note text-[10px] text-slate-steel mt-1 line-clamp-1">10ma Edición • Circuitos Digitales</p>
+<div class="mt-2 flex flex-wrap items-center gap-1">
+<span class="card-book-dewey text-[10px] text-tecnm-blue font-semibold bg-[#EBF3FF] px-1.5 py-0.5 rounded font-mono">Dewey: TK7868</span>
+<span class="card-book-cutter text-[10px] text-[#334155] bg-slate-100 px-1.5 py-0.5 rounded font-mono">Cutter: .T63</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-slate-steel">
+<div class="flex items-center gap-1 text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-tecnm-gold">shelves</span>
+<span class="card-book-shelf font-medium text-carbon truncate">Estante 2.4.1</span>
+</div>
+<button class="px-2.5 py-0.5 rounded-md border border-[#CBD5E1] hover:border-tecnm-blue hover:bg-[#EBF3FF] text-tecnm-blue font-semibold text-[11px] transition-all flex items-center gap-1" onclick="event.stopPropagation(); openFichaModal(12);">
+<span>Ficha</span>
+<span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-3 flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 border-t border-slate-border">
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-lg bg-white border border-slate-border text-slate-steel flex items-center justify-center hover:bg-slate-50 transition-colors" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-tecnm-blue text-white text-xs font-bold shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-steel border border-slate-border text-xs font-medium transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-steel border border-slate-border text-xs font-medium transition-colors">3</button>
+<span class="px-1 text-slate-steel font-bold text-xs">...</span>
+<button class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 text-slate-steel border border-slate-border text-xs font-medium transition-colors">8</button>
+<button class="w-8 h-8 rounded-lg bg-white border border-slate-border hover:bg-slate-50 text-slate-steel flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<span class="text-xs text-slate-steel font-medium sm:ml-4">Página 1 de 8 (12 mostrados de 5,240 Registrados)</span>
+</div>
+</div>
+</section>
+<!-- MODAL: FICHA TÉCNICA -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="fichaModal" onclick="closeOnBackdrop(event, 'fichaModal')">
+<div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl border border-slate-border flex flex-col overflow-hidden max-h-[90vh]" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial text-white px-6 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-inner">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+</div>
+<div>
+<h3 class="font-headline text-base font-bold tracking-wide">Ficha Técnica y Control de Ejemplar</h3>
+<p class="text-[11px] text-[#A7C2E8]">Control institucional de catalogación TecNM</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('fichaModal')" title="Cerrar Ficha">✕</button>
+</div>
+<div class="p-6 overflow-y-auto flex flex-col gap-5">
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-border">
+<div class="w-20 h-28 rounded-r-md rounded-l-[2px] bg-gradient-to-br from-tecnm-blue to-tecnm-imperial text-white p-2 flex flex-col justify-between shadow border-l-4 border-l-tecnm-gold shrink-0">
+<span class="text-[8px] font-bold text-tecnm-gold font-mono" id="modalBookCode">TK454</span>
+<p class="font-headline text-[10px] leading-tight font-extrabold gold-foil-text text-center" id="modalBookShort">CIRCUITOS</p>
+<span class="text-[7px] text-[#c7d9fb] text-center font-mono">ITSM</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tecnm-blue text-white font-mono" id="modalBookFolio">Folio: #4005</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold border flex items-center gap-1.5 bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]" id="modalBookStatusBadge">
+<span class="w-2 h-2 rounded-full bg-[#D97706]" id="modalBookStatusDot"></span>
+<span id="modalBookStatusLabel">En reparación</span>
+</span>
+</div>
+<h4 class="font-headline text-base text-carbon font-bold leading-snug" id="modalBookTitle">Análisis de Circuitos en Ingeniería Eléctrica</h4>
+<p class="text-xs text-slate-steel mt-1" id="modalBookAuthor">William H. Hayt • Jack E. Kemmerly</p>
+<p class="text-xs text-slate-steel mt-0.5" id="modalBookNote">9na Edición (Redes y Señales)</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-border">
+<span class="text-slate-steel font-semibold text-[10.5px] uppercase tracking-wider block">Clasificación Dewey:</span>
+<span class="font-mono font-bold text-tecnm-blue text-xs mt-1 block" id="modalBookDewey">TK454</span>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-border">
+<span class="text-slate-steel font-semibold text-[10.5px] uppercase tracking-wider block">Clave Cutter:</span>
+<span class="font-mono font-bold text-carbon text-xs mt-1 block" id="modalBookCutter">.H39 2023</span>
+</div>
+<div class="bg-slate-50 p-3 rounded-xl border border-slate-border">
+<span class="text-slate-steel font-semibold text-[10.5px] uppercase tracking-wider block">Estante Físico:</span>
+<span class="font-bold text-carbon text-xs mt-1 flex items-center gap-1" id="modalBookShelf"><span class="material-symbols-outlined text-xs text-tecnm-gold">shelves</span> 3.1.2</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-carbon leading-relaxed">
+<p class="font-bold text-carbon mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-tecnm-gold">sticky_note_2</span> Nota Interna de Catalogación ITSM:
+            </p>
+<span id="modalBookRecommendation">Ejemplar transferido al taller de encuadernación por desprendimiento de lomo.</span>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<span class="text-[11px] font-bold text-slate-steel uppercase tracking-wider">Acciones del Ejemplar:</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<button class="h-10 px-3 bg-tecnm-blue hover:bg-tecnm-blue-hover text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-sm" onclick="openCambiarEstadoModal()">
+<span class="material-symbols-outlined text-base text-tecnm-gold">sync</span>
+<span>Cambiar Estado</span>
+</button>
+<button class="h-10 px-3 bg-white hover:bg-slate-50 text-tecnm-blue border border-slate-border hover:border-tecnm-blue text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm" onclick="openEditarFichaModal()">
+<span class="material-symbols-outlined text-base text-tecnm-blue">edit_note</span>
+<span>Editar Ficha</span>
+</button>
+<button class="h-10 px-3 bg-white hover:bg-slate-50 text-carbon border border-slate-border hover:border-rose-300 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm" onclick="openBajaModal()">
+<span class="material-symbols-outlined text-base text-tecnm-gold">gavel</span>
+<span>Baja Patrimonial</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-slate-50 px-6 py-3 border-t border-slate-border flex justify-end">
+<button class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-carbon text-xs font-bold rounded-lg transition-colors" onclick="closeModal('fichaModal')">
+            Cerrar Ficha
+          </button>
+</div>
+</div>
+</div>
+<!-- MODAL: REGISTRAR NUEVO ESTANTE -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="estanteModal" onclick="closeOnBackdrop(event, 'estanteModal')">
+<div class="bg-white max-w-[480px] w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial px-5 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">shelves</span>
+</div>
+<h3 class="text-white font-bold text-base tracking-wide">Registrar Nuevo Estante</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('estanteModal')" title="Cerrar">✕</button>
+</div>
+<form class="p-6 flex flex-col gap-4" onsubmit="event.preventDefault(); submitNuevoEstante();"><div class="flex flex-col gap-3.5">
+  <div>
+    <label class="block font-bold text-carbon text-xs mb-1" for="regEstanteSelect">Estante: <span class="text-rose-600">*</span></label>
+    <div class="relative">
+      <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="regEstanteSelect" required="">
+        <option value="" disabled="" selected="">Seleccionar estante...</option>
+        <option value="Estante 1">Estante 1</option>
+        <option value="Estante 2">Estante 2</option>
+        <option value="Estante 3">Estante 3</option>
+        <option value="Estante 4">Estante 4</option>
+        <option value="Estante 5">Estante 5</option>
+        <option value="Estante 6">Estante 6</option>
+        <option value="Estante 7">Estante 7</option>
+        <option value="Estante 8">Estante 8</option>
+        <option value="Estante 9">Estante 9</option>
+      </select>
+      <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+        <span class="material-symbols-outlined text-base">expand_more</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <label class="block font-bold text-carbon text-xs mb-1" for="regColumnaSelect">Columna: <span class="text-rose-600">*</span></label>
+    <div class="relative">
+      <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="regColumnaSelect" required="">
+        <option value="" disabled="" selected="">Seleccionar columna...</option>
+        <option value="Columna 1">Columna 1</option>
+        <option value="Columna 2">Columna 2</option>
+        <option value="Columna 3">Columna 3</option>
+        <option value="Columna 4">Columna 4</option>
+        <option value="Columna A">Columna A</option>
+        <option value="Columna B">Columna B</option>
+      </select>
+      <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+        <span class="material-symbols-outlined text-base">expand_more</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <label class="block font-bold text-carbon text-xs mb-1" for="regNivelSelect">Estantería / Nivel: <span class="text-rose-600">*</span></label>
+    <div class="relative">
+      <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="regNivelSelect" required="">
+        <option value="" disabled="" selected="">Seleccionar nivel...</option>
+        <option value="Nivel / Balda 1">Nivel / Balda 1</option>
+        <option value="Nivel / Balda 2">Nivel / Balda 2</option>
+        <option value="Nivel / Balda 3">Nivel / Balda 3</option>
+        <option value="Nivel / Balda 4">Nivel / Balda 4</option>
+        <option value="Nivel / Balda 5">Nivel / Balda 5</option>
+      </select>
+      <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+        <span class="material-symbols-outlined text-base">expand_more</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="w-full border-t border-slate-border my-1"></div>
+<div class="flex items-center justify-end gap-3">
+  <button class="h-10 px-5 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 text-xs font-bold transition-colors" onclick="closeModal('estanteModal')" type="button">
+    Cancelar
+  </button>
+  <button class="h-10 px-6 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all" type="submit">
+    <span>✓</span>
+    <span>Guardar Estante</span>
+  </button>
+</div></form>
+</div>
+</div>
+<!-- MODAL: REGISTRAR NUEVO TEMA -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="temasModal" onclick="closeOnBackdrop(event, 'temasModal')">
+<div class="bg-white max-w-[480px] w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial px-5 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">label</span>
+</div>
+<h3 class="text-white font-bold text-base tracking-wide">Registrar Nuevo Tema</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('temasModal')" title="Cerrar">✕</button>
+</div>
+<form class="p-6 flex flex-col gap-4" onsubmit="event.preventDefault(); submitNuevoTema();">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-bold text-carbon" for="nombreTemaInput">
+              Nombre del Tema / Categoría: <span class="text-rose-500">*</span>
+</label>
+<input class="w-full h-11 px-4 bg-white text-carbon text-sm rounded-lg border border-[#CBD5E1] focus:outline-none focus:ring-2 focus:ring-tecnm-blue transition-all" id="nombreTemaInput" placeholder="Ej. Inteligencia Artificial" required="" type="text">
+</div>
+<div class="w-full border-t border-slate-border my-1"></div>
+<div class="flex items-center justify-end gap-3">
+<button class="h-10 px-5 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 text-xs font-bold transition-colors" onclick="closeModal('temasModal')" type="button">
+              Cancelar
+            </button>
+<button class="h-10 px-6 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all" type="submit">
+<span>✓</span>
+<span>Guardar Tema</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- MODAL: EDITAR FICHA TÉCNICA -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="editarFichaModal" onclick="closeOnBackdrop(event, 'editarFichaModal')">
+<div class="bg-white max-w-[640px] w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial text-white px-5 py-3.5 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div>
+<h3 class="font-bold text-base leading-tight text-white">Editar Ficha Técnica</h3>
+<p class="text-[11px] text-[#A7C2E8]">Actualización de catalogación TecNM</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('editarFichaModal')" title="Cerrar">✕</button>
+</div>
+<form class="p-5 overflow-y-auto flex flex-col gap-3.5 text-xs" id="formEditarFicha" onsubmit="event.preventDefault(); submitGuardarFicha();">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block font-bold text-carbon mb-1" for="editFolio">Folio / Número de Inventario:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono font-bold focus:ring-2 focus:ring-tecnm-blue text-xs" id="editFolio" type="text" value="3542">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editStatus">Estatus Actual:</label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="editStatus">
+<option value="prestado">Prestado</option>
+<option value="disponible">Disponible</option>
+<option value="reparacion">En reparación</option>
+<option value="baja">En proceso de baja</option>
+<option value="catalogo">En catálogo</option>
+</select>
+<div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-base">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editTitle">Título de la Obra:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs" id="editTitle" required="" type="text" value="El Lenguaje de programación">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editAuthor">Autor(es):</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs" id="editAuthor" required="" type="text" value="Kernichan / Ritchie">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editNote">Nota / Volumen / Edición / Editorial:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs" id="editNote" type="text" value="Acervo institucional TecNM Monclova">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div>
+<label class="block font-bold text-carbon mb-1" for="editDewey">Clasificación Dewey:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono font-bold focus:ring-2 focus:ring-tecnm-blue text-xs" id="editDewey" required="" type="text" value="005.13">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editCutter">Clave Cutter-Sanborn:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono font-bold focus:ring-2 focus:ring-tecnm-blue text-xs" id="editCutter" required="" type="text" value="K399L">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editShelf">Estante Físico:</label>
+<input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs" id="editShelf" required="" type="text" value="A-1">
+</div>
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="editRecommendation">Nota Interna de Catalogación:</label>
+<textarea class="w-full h-16 p-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs resize-none" id="editRecommendation">Ejemplar registrado en la base de datos del Sistema de Biblioteca TecNM Campus Monclova.</textarea>
+</div>
+<div class="pt-3 border-t border-slate-border flex items-center justify-end gap-2.5 mt-1">
+<button class="h-10 px-5 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 font-bold transition-colors" onclick="closeModal('editarFichaModal')" type="button">
+              Cancelar
+            </button>
+<button class="h-10 px-6 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white font-bold transition-all shadow-sm flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-base">save</span>
+<span>Guardar Cambios</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- MODAL: CAMBIAR ESTADO -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="cambiarEstadoModal" onclick="closeOnBackdrop(event, 'cambiarEstadoModal')">
+<div class="bg-white max-w-[560px] w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial px-5 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-base tracking-wide leading-tight">Cambiar Estado del Ejemplar</h3>
+<p class="text-[11px] text-[#A7C2E8] font-medium">Actualización directa del inventario TecNM</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('cambiarEstadoModal')" title="Cerrar">✕</button>
+</div>
+<div class="p-6 flex flex-col gap-4 text-xs">
+<div class="p-3.5 bg-slate-50 rounded-xl border border-slate-border flex flex-col gap-1">
+<span class="text-slate-steel font-semibold text-[11px]">Ejemplar seleccionado:</span>
+<p class="font-bold text-tecnm-imperial text-[14px] leading-snug" id="ceBookTitle">Cálculo de una Variable</p>
+<span class="font-mono text-xs text-slate-steel" id="ceBookFolio">Folio: 4001</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-bold text-carbon text-xs" for="ceSelectStatus">
+              Selecciona el nuevo estado administrativo:
+            </label>
+<div class="relative">
+<select class="w-full h-11 pl-4 pr-10 bg-white text-carbon text-xs font-semibold rounded-lg border-2 border-tecnm-blue focus:outline-none focus:ring-2 focus:ring-tecnm-blue cursor-pointer appearance-none shadow-sm" id="ceSelectStatus">
+<option value="disponible">🟢 Disponible (Para consulta y préstamo)</option>
+<option value="prestado">🔵 Prestado (En circulación activa)</option>
+<option value="reparacion">🟡 En reparación (Taller de encuadernación)</option>
+<option value="baja">🔴 En proceso de baja (Descarte definitivo)</option>
+<option value="catalogo">🟣 En catálogo (Revisión técnica)</option>
+</select>
+<div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-tecnm-blue">
+<span class="material-symbols-outlined text-lg">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<div class="p-3 bg-blue-50/70 rounded-xl border border-blue-100 flex items-start gap-2.5 text-carbon text-xs">
+<span class="material-symbols-outlined text-[18px] text-tecnm-blue shrink-0 mt-0.5">info</span>
+<span>El cambio surtirá efecto de inmediato en las métricas institucionales y en el catálogo del acervo.</span>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="h-10 px-5 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 text-xs font-bold transition-colors" onclick="closeModal('cambiarEstadoModal')" type="button">
+              Cancelar
+            </button>
+<button class="h-10 px-6 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all" onclick="aplicarNuevoEstadoDirecto()" type="button">
+<span>✓</span>
+<span>Aplicar Nuevo Estado</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL: REGISTRAR NUEVO EJEMPLAR -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="nuevoEjemplarModal" onclick="closeOnBackdrop(event, 'nuevoEjemplarModal')">
+<div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial text-white px-6 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-inner">
+<span class="material-symbols-outlined text-xl">library_add</span>
+</div>
+<div>
+<h3 class="font-headline text-base font-bold tracking-wide">Registrar Nuevo Ejemplar</h3>
+
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('nuevoEjemplarModal')" title="Cerrar">✕</button>
+</div>
+<form class="p-6 overflow-y-auto flex flex-col gap-4 text-xs" onsubmit="event.preventDefault(); submitNuevoEjemplar();">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"><div><label class="block font-bold text-carbon mb-1">Folio / No. Inventario:</label><input class="w-full h-10 px-3 bg-slate-100 text-carbon rounded-lg border border-slate-border font-mono font-bold cursor-not-allowed text-xs" id="nuevoFolioAuto" readonly="" type="text" value="#5241"></div><div><label class="block font-bold text-carbon mb-1" for="nuevoIsbnInput">ISBN (10 o 13):</label><input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoIsbnInput" placeholder="Ej. 978-607-481-890-1" type="text"></div><div><label class="block font-bold text-carbon mb-1" for="nuevoTituloInput">Título de la Obra: <span class="text-rose-600">*</span></label><input class="w-full h-10 px-3.5 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoTituloInput" placeholder="Ej. Redes de Computadoras" required="" type="text"></div></div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="nuevoAutorInput">Autor(es): <span class="text-rose-600">*</span></label>
+<input class="w-full h-10 px-3.5 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoAutorInput" placeholder="Ej. Andrew S. Tanenbaum, David J. Wetherall" required="" type="text">
+</div><div><div class="flex items-center justify-between mb-1"><label class="block font-bold text-carbon text-xs" for="nuevoTemaInput">Tema / Especialidad: <span class="text-rose-600">*</span></label><span class="text-[10.5px] text-slate-steel">Seleccione una sugerencia o escriba</span></div><div class="relative"><span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg pointer-events-none">label</span><input class="w-full h-10 pl-9 pr-3.5 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400 transition-all" id="nuevoTemaInput" oninput="filtrarChipsTema(this.value)" placeholder="Escriba un tema... Ej. Matemáticas, Software, etc." required="" type="text"></div><div class="mt-2"><span class="text-[10px] uppercase font-bold text-slate-steel tracking-wider block mb-1.5">Sugerencias predictivas frecuentes:</span><div class="flex flex-wrap gap-1.5" id="temaChipsContainer"><button class="tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer" onclick="seleccionarTemaChip(this, 'Matemáticas')" type="button">Matemáticas</button><button class="tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer" onclick="seleccionarTemaChip(this, 'Programación')" type="button">Programación</button><button class="tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer" onclick="seleccionarTemaChip(this, 'Física')" type="button">Física</button><button class="tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer" onclick="seleccionarTemaChip(this, 'Química')" type="button">Química</button><button class="tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer" onclick="seleccionarTemaChip(this, 'Siderurgia')" type="button">Siderurgia</button></div></div></div>
+<div class="flex flex-col gap-3">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <div>
+      <label class="block font-bold text-carbon mb-1" for="nuevoEstanteSelect">Estante: <span class="text-rose-600">*</span></label>
+      <div class="relative">
+        <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="nuevoEstanteSelect" required="">
+          <option value="" disabled="" selected="">Seleccionar estante...</option>
+          <option value="Estante 1">Estante 1</option>
+          <option value="Estante 2">Estante 2</option>
+          <option value="Estante 3">Estante 3</option>
+          <option value="Estante 4">Estante 4</option>
+          <option value="Estante 5">Estante 5</option>
+          <option value="Estante 6">Estante 6</option>
+          <option value="Estante 7">Estante 7</option>
+          <option value="Estante 8">Estante 8</option>
+          <option value="Estante 9">Estante 9</option>
+        </select>
+        <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+          <span class="material-symbols-outlined text-base">expand_more</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <label class="block font-bold text-carbon mb-1" for="nuevoColumnaSelect">Columna: <span class="text-rose-600">*</span></label>
+      <div class="relative">
+        <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="nuevoColumnaSelect" required="">
+          <option value="" disabled="" selected="">Seleccionar columna...</option>
+          <option value="Columna 1">Columna 1</option>
+          <option value="Columna 2">Columna 2</option>
+          <option value="Columna 3">Columna 3</option>
+          <option value="Columna 4">Columna 4</option>
+          <option value="Columna A">Columna A</option>
+          <option value="Columna B">Columna B</option>
+        </select>
+        <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+          <span class="material-symbols-outlined text-base">expand_more</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <label class="block font-bold text-carbon mb-1" for="nuevoNivelSelect">Estantería / Nivel: <span class="text-rose-600">*</span></label>
+      <div class="relative">
+        <select class="w-full h-11 pl-3 pr-8 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:outline-none focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer appearance-none" id="nuevoNivelSelect" required="">
+          <option value="" disabled="" selected="">Seleccionar nivel...</option>
+          <option value="Nivel / Balda 1">Nivel / Balda 1</option>
+          <option value="Nivel / Balda 2">Nivel / Balda 2</option>
+          <option value="Nivel / Balda 3">Nivel / Balda 3</option>
+          <option value="Nivel / Balda 4">Nivel / Balda 4</option>
+          <option value="Nivel / Balda 5">Nivel / Balda 5</option>
+        </select>
+        <div class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none text-slate-400">
+          <span class="material-symbols-outlined text-base">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div>
+      <label class="block font-bold text-carbon mb-1" for="nuevoDeweyInput">Clasificación Dewey: <span class="text-rose-600">*</span></label>
+      <input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono font-bold focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoDeweyInput" placeholder="Ej. TK5105.5" required="" type="text">
+    </div>
+    <div>
+      <label class="block font-bold text-carbon mb-1" for="nuevoCutterInput">Clave Cutter: <span class="text-rose-600">*</span></label>
+      <input class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-mono font-bold focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoCutterInput" placeholder="Ej. .T36 2024" required="" type="text">
+    </div>
+  </div>
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1" for="nuevoNotaInput">Nota (Volumen, Edición y Editorial):</label>
+<input class="w-full h-10 px-3.5 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs placeholder:text-slate-400" id="nuevoNotaInput" placeholder="Ej. 5ta Edición • Pearson Educación" type="text">
+</div>
+<div>
+<label class="block font-bold text-carbon mb-1.5">Estatus Inicial:</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="flex items-center justify-center gap-2.5 p-3 rounded-lg border border-[#A7F3D0] bg-[#D1FAE5] cursor-pointer hover:bg-emerald-50 transition-all"><input checked="" class="text-tecnm-blue focus:ring-tecnm-blue cursor-pointer" name="nuevoEstatusRadio" type="radio" value="disponible"><div class="flex items-center gap-1.5"><span class="font-bold text-[#065F46] text-xs">Disponible</span></div></label><label class="flex items-center justify-center gap-2.5 p-3 rounded-lg border border-[#DDD6FE] bg-[#EDE9FE] cursor-pointer hover:bg-purple-50 transition-all"><input class="text-tecnm-blue focus:ring-tecnm-blue cursor-pointer" name="nuevoEstatusRadio" type="radio" value="catalogo"><div class="flex items-center gap-1.5"><span class="font-bold text-[#5B21B6] text-xs">En catálogo</span></div></label></div>
+</div>
+<div class="pt-3 border-t border-slate-border flex items-center justify-end gap-2.5 mt-1">
+<button class="px-5 py-2 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 font-bold transition-colors" onclick="closeModal('nuevoEjemplarModal')" type="button">
+              Cancelar
+            </button>
+<button class="px-6 py-2 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white font-bold transition-all shadow-sm flex items-center gap-1.5" type="submit">
+<span>✓</span>
+<span>Guardar Ejemplar</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- MODAL: CONFIRMAR BAJA PATRIMONIAL -->
+<div class="fixed inset-0 z-50 bg-[#001838]/70 backdrop-blur-sm items-center justify-center p-4 transition-all hidden" id="bajaConfirmModal" onclick="closeOnBackdrop(event, 'bajaConfirmModal')">
+<div class="bg-white max-w-[560px] w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]" onclick="event.stopPropagation()">
+<div class="bg-tecnm-imperial px-5 py-4 flex items-center justify-between border-b border-tecnm-gold/30">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-tecnm-gold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div>
+<h3 class="text-white font-bold text-base tracking-wide leading-tight">Confirmar Baja Patrimonial de Ejemplar</h3>
+<p class="text-[11px] text-[#A7C2E8]">Auditoría y control de acervo TecNM</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-sm font-bold" onclick="closeModal('bajaConfirmModal')" title="Cerrar">✕</button>
+</div>
+<form class="p-6 overflow-y-auto flex flex-col gap-4 text-xs" id="formBajaEjemplar" onsubmit="event.preventDefault(); submitBajaPatrimonial();">
+<div class="p-3 bg-slate-50 rounded-xl border border-slate-border flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="text-slate-steel font-semibold text-[11px]">Ejemplar para dictamen de baja:</span>
+<span class="font-mono text-xs font-bold px-2 py-0.5 bg-slate-200 rounded text-tecnm-blue" id="bajaBookFolio">#4001</span>
+</div>
+<p class="font-bold text-tecnm-imperial text-[14px] leading-snug line-clamp-1" id="bajaBookTitle">Cálculo de una Variable</p>
+<div class="flex items-center justify-between text-slate-steel text-[11px]">
+<span id="bajaBookAuthor">Autor: James Stewart</span>
+<span id="bajaBookShelf">Estante 1.1.1</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-bold text-carbon text-xs" for="bajaMotivoSelect">
+              Motivo de Baja Institucional: <span class="text-rose-600">*</span>
+</label>
+<select class="w-full h-10 px-3 bg-white text-carbon rounded-lg border border-[#CBD5E1] font-medium focus:ring-2 focus:ring-tecnm-blue text-xs cursor-pointer" id="bajaMotivoSelect" required="">
+<option disabled="" selected="" value="">Seleccionar motivo de descarte...</option>
+<option value="deterioro">Deterioro físico / Daño irreparable (hojas desprendidas, humedad)</option>
+<option value="perdida">Pérdida o extravío definitivo</option>
+<option value="obsolescencia">Obsolescencia técnica / Desactualización</option>
+<option value="sustitucion">Sustitución por nueva edición</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-bold text-carbon text-xs" for="bajaActaInput">
+              Número de Acta / Folio Administrativo:
+            </label>
+<input class="w-full h-10 px-3 bg-white text-carbon font-mono text-xs rounded-lg border border-[#CBD5E1] focus:ring-2 focus:ring-tecnm-blue" id="bajaActaInput" placeholder="Ej. ACTA-BAJA-2026-04" type="text">
+</div>
+<div class="p-3 bg-amber-50 rounded-xl border border-amber-200 flex items-start gap-2 text-carbon text-xs">
+<span class="material-symbols-outlined text-[17px] text-tecnm-gold shrink-0 mt-0.5">info</span>
+<span>Esta acción marcará el ejemplar como 'En proceso de baja' y actualizará los registros de inventario.</span>
+</div>
+<div class="pt-2 border-t border-slate-border flex items-center justify-end gap-3">
+<button class="h-10 px-5 rounded-lg border border-slate-border text-slate-steel hover:bg-slate-100 font-bold transition-colors" onclick="closeModal('bajaConfirmModal')" type="button">
+              Cancelar
+            </button>
+<button class="h-10 px-5 rounded-lg bg-tecnm-blue hover:bg-tecnm-blue-hover text-white font-bold transition-all shadow-sm flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-base text-tecnm-gold">rule</span>
+<span>Confirmar Baja Definitiva</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Floating Toast Container -->
+<div class="fixed top-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none" id="toastContainer"></div><script>function seleccionarTemaChip(btn, tema) { const input = document.getElementById('nuevoTemaInput'); const chips = document.querySelectorAll('.tema-chip'); if (btn.classList.contains('bg-[#1B396A]')) { btn.className = 'tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer'; btn.textContent = tema; if (input && input.value === tema) input.value = ''; return; } chips.forEach(c => { const t = c.getAttribute('data-tema') || c.textContent.replace('✓ ', '').trim(); c.setAttribute('data-tema', t); c.className = 'tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-slate-200 bg-slate-100 text-carbon hover:bg-slate-200 active:scale-[0.98] cursor-pointer'; c.textContent = t; }); btn.className = 'tema-chip px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border border-[#1B396A] bg-[#1B396A] text-white shadow-sm active:scale-[0.98] cursor-pointer flex items-center gap-1'; btn.innerHTML = '<span>✓</span> <span>' + tema + '</span>'; if (input) { input.value = tema; } } function filtrarChipsTema(val) { const term = val.toLowerCase().trim(); const chips = document.querySelectorAll('.tema-chip'); chips.forEach(c => { const t = (c.getAttribute('data-tema') || c.textContent.replace('✓ ', '').trim()).toLowerCase(); if (!term || t.includes(term)) { c.style.display = 'inline-flex'; } else { c.style.display = 'none'; } }); }</script>
+</main>
+</div>
+<script>
+  // Books Catalog Database State
+  const booksCatalogData = {
+    1: {
+      folio: "4001",
+      title: "Cálculo de una Variable y Trascendentes Tempranas",
+      author: "James Stewart, Daniel K. Clegg",
+      note: "8va Edición • Cengage Learning",
+      dewey: "QA303.2",
+      cutter: ".S74 2023",
+      shelf: "1.1.1",
+      status: "disponible",
+      recommendation: "Obra de consulta troncal en el área de Ciencias Básicas para carreras de ingeniería ITSM.",
+      shortTitle: "CÁLCULO"
+    },
+    2: {
+      folio: "3542",
+      title: "El Lenguaje de programación",
+      author: "Kernichan / Ritchie",
+      note: "Acervo institucional TecNM Monclova",
+      dewey: "005.13",
+      cutter: "K399L",
+      shelf: "A-1",
+      status: "prestado",
+      recommendation: "Ejemplar registrado en la base de datos del Sistema de Biblioteca TecNM Campus Monclova.",
+      shortTitle: "LENGUAJE C"
+    },
+    3: {
+      folio: "4003",
+      title: "Introducción a la Metalurgia Física",
+      author: "Sidney H. Avner",
+      note: "Edición Especial Siderurgia",
+      dewey: "TN665",
+      cutter: ".A86",
+      shelf: "2.1.4",
+      status: "disponible",
+      recommendation: "Material especializado de consulta para procesos metalúrgicos y siderúrgicos regionales.",
+      shortTitle: "SIDERURGIA"
+    },
+    4: {
+      folio: "4004",
+      title: "Estructuras de Datos y Algoritmos",
+      author: "Mark Allen Weiss",
+      note: "4ta Edición 2024 • Software",
+      dewey: "QA76.73",
+      cutter: ".W45",
+      shelf: "5.3.2",
+      status: "catalogo",
+      recommendation: "Volumen catalogado para materias de desarrollo de software y algoritmos.",
+      shortTitle: "ESTRUCTURAS"
+    },
+    5: {
+      folio: "4005",
+      title: "Análisis de Circuitos en Ingeniería Eléctrica",
+      author: "William H. Hayt • Jack E. Kemmerly",
+      note: "9na Edición (Redes y Señales)",
+      dewey: "TK454",
+      cutter: ".H39 2023",
+      shelf: "3.1.2",
+      status: "reparacion",
+      recommendation: "Ejemplar transferido al taller de encuadernación por desprendimiento de lomo.",
+      shortTitle: "CIRCUITOS"
+    },
+    6: {
+      folio: "4006",
+      title: "Termodinámica Técnica para Ingeniería",
+      author: "Yunus A. Çengel • Michael Boles",
+      note: "9na Edición • Enfoque Ingenierías",
+      dewey: "TJ265",
+      cutter: ".C46 2022",
+      shelf: "7.2.1",
+      status: "baja",
+      recommendation: "Propuesta de baja técnica por deterioro físico total. Pendiente acta de descarte.",
+      shortTitle: "TERMODINÁMICA"
+    },
+    7: {
+      folio: "4007",
+      title: "Física Universitaria con Física Moderna",
+      author: "Hugh D. Young • Roger A. Freedman",
+      note: "14va Edición • Volúmenes 1 y 2",
+      dewey: "QC21.3",
+      cutter: ".Y68 2023",
+      shelf: "1.2.4",
+      status: "disponible",
+      recommendation: "Volumen con alta rotación en sala general de estudio. Sellos y firmas verificados.",
+      shortTitle: "FÍSICA"
+    },
+    8: {
+      folio: "4008",
+      title: "Evaluación de Proyectos de Inversión y Planta",
+      author: "Gabriel Baca Urbina",
+      note: "7ma Edición • McGraw-Hill",
+      dewey: "HD69.P75",
+      cutter: ".B33 2023",
+      shelf: "4.1.3",
+      status: "disponible",
+      recommendation: "Libro de texto base para proyectos en Gestión Empresarial e Industrial.",
+      shortTitle: "PROYECTOS"
+    },
+    9: {
+      folio: "4009",
+      title: "Inteligencia Artificial: Un Enfoque Moderno",
+      author: "Stuart Russell & Peter Norvig",
+      note: "3ra Edición • Pearson Educación",
+      dewey: "QA76.87",
+      cutter: ".R87",
+      shelf: "3.2.1",
+      status: "disponible",
+      recommendation: "Acervo de referencia en informática y redes neuronales.",
+      shortTitle: "I. ARTIFICIAL"
+    },
+    10: {
+      folio: "4010",
+      title: "Química General y Orgánica",
+      author: "Raymond Chang",
+      note: "11va Edición • McGraw-Hill",
+      dewey: "QD31.3",
+      cutter: ".C43",
+      shelf: "6.1.2",
+      status: "prestado",
+      recommendation: "Préstamo docente activo para prácticas de laboratorio.",
+      shortTitle: "QUÍMICA"
+    },
+    11: {
+      folio: "4011",
+      title: "Investigación de Operaciones",
+      author: "Hamdy A. Taha",
+      note: "9na Edición • Optimización e Industria",
+      dewey: "T57.6",
+      cutter: ".T34",
+      shelf: "4.3.2",
+      status: "disponible",
+      recommendation: "Texto asignado a métodos cuantitativos e ingeniería industrial.",
+      shortTitle: "OPERACIONES"
+    },
+    12: {
+      folio: "4012",
+      title: "Sistemas Digitales: Principios y Aplicaciones",
+      author: "Ronald J. Tocci, Neal Widmer",
+      note: "10ma Edición • Circuitos Digitales",
+      dewey: "TK7868",
+      cutter: ".T63",
+      shelf: "2.4.1",
+      status: "catalogo",
+      recommendation: "Ingreso reciente a catalogación para electrónica y sistemas.",
+      shortTitle: "SISTEMAS DIG."
+    }
+  };
+
+  // Status styling per TecNM Design System Table 5.4
+  const statusMeta = {
+    disponible: {
+      label: "Disponible",
+      badgeClass: "bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]",
+      dotClass: "bg-[#15803D]"
+    },
+    prestado: {
+      label: "Prestado",
+      badgeClass: "bg-[#E0F2FE] text-[#075985] border-[#BFDBFE]",
+      dotClass: "bg-[#1D4ED8]"
+    },
+    reparacion: {
+      label: "En reparación",
+      badgeClass: "bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]",
+      dotClass: "bg-[#D97706]"
+    },
+    baja: {
+      label: "En proceso de baja",
+      badgeClass: "bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]",
+      dotClass: "bg-[#DC2626]"
+    },
+    catalogo: {
+      label: "En catálogo",
+      badgeClass: "bg-[#EDE9FE] text-[#5B21B6] border-[#DDD6FE]",
+      dotClass: "bg-[#7C3AED]"
+    }
+  };
+
+  let activeBookId = 1;
+
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function closeOnBackdrop(e, id) {
+    if (e.target.id === id) {
+      closeModal(id);
+    }
+  }
+
+  function showToast(message) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'pointer-events-auto bg-tecnm-imperial text-white px-5 py-3 rounded-xl shadow-xl border border-tecnm-gold/40 flex items-center gap-3 text-xs font-semibold transform transition-all duration-300 opacity-0 -translate-y-2';
+    toast.innerHTML = `<span class="material-symbols-outlined text-tecnm-gold text-lg">check_circle</span><span>${message}</span>`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => {
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+    });
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', '-translate-y-2');
+      setTimeout(() => toast.remove(), 300);
+    }, 3200);
+  }
+
+  function renderFichaData(id) {
+    const book = booksCatalogData[id];
+    if (!book) return;
+    const meta = statusMeta[book.status] || statusMeta['disponible'];
+
+    document.getElementById('modalBookTitle').textContent = book.title;
+    document.getElementById('modalBookAuthor').textContent = book.author;
+    document.getElementById('modalBookNote').textContent = book.note;
+    document.getElementById('modalBookFolio').textContent = "Folio: #" + book.folio;
+    document.getElementById('modalBookDewey').textContent = book.dewey;
+    document.getElementById('modalBookCutter').textContent = book.cutter;
+    document.getElementById('modalBookShelf').innerHTML = `<span class="material-symbols-outlined text-xs text-tecnm-gold">shelves</span> ${book.shelf}`;
+    document.getElementById('modalBookCode').textContent = book.dewey;
+    document.getElementById('modalBookShort').textContent = book.shortTitle || "OBRA";
+    document.getElementById('modalBookRecommendation').textContent = book.recommendation;
+
+    const badge = document.getElementById('modalBookStatusBadge');
+    badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold border flex items-center gap-1.5 ${meta.badgeClass}`;
+    document.getElementById('modalBookStatusDot').className = `w-2 h-2 rounded-full ${meta.dotClass}`;
+    document.getElementById('modalBookStatusLabel').textContent = meta.label;
+  }
+
+  function openFichaModal(id) {
+    activeBookId = id;
+    renderFichaData(id);
+    openModal('fichaModal');
+  }
+
+  function openEditarFichaModal() {
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+
+    document.getElementById('editFolio').value = book.folio;
+    document.getElementById('editStatus').value = book.status;
+    document.getElementById('editTitle').value = book.title;
+    document.getElementById('editAuthor').value = book.author;
+    document.getElementById('editNote').value = book.note;
+    document.getElementById('editDewey').value = book.dewey;
+    document.getElementById('editCutter').value = book.cutter;
+    document.getElementById('editShelf').value = book.shelf;
+    document.getElementById('editRecommendation').value = book.recommendation;
+
+    closeModal('fichaModal');
+    openModal('editarFichaModal');
+  }
+
+  function submitGuardarFicha() {
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+
+    book.folio = document.getElementById('editFolio').value.trim();
+    book.status = document.getElementById('editStatus').value;
+    book.title = document.getElementById('editTitle').value.trim();
+    book.author = document.getElementById('editAuthor').value.trim();
+    book.note = document.getElementById('editNote').value.trim();
+    book.dewey = document.getElementById('editDewey').value.trim();
+    book.cutter = document.getElementById('editCutter').value.trim();
+    book.shelf = document.getElementById('editShelf').value.trim();
+    book.recommendation = document.getElementById('editRecommendation').value.trim();
+
+    updateCardVisual(activeBookId);
+    updateMetrics();
+    closeModal('editarFichaModal');
+    showToast("Ficha técnica actualizada con éxito");
+  }
+
+  function openCambiarEstadoModal() {
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+
+    document.getElementById('ceBookTitle').textContent = book.title;
+    document.getElementById('ceBookFolio').textContent = "Folio: #" + book.folio;
+    document.getElementById('ceSelectStatus').value = book.status;
+
+    closeModal('fichaModal');
+    openModal('cambiarEstadoModal');
+  }
+
+  function aplicarNuevoEstadoDirecto() {
+    const newStatus = document.getElementById('ceSelectStatus').value;
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+
+    book.status = newStatus;
+    updateCardVisual(activeBookId);
+    updateMetrics();
+    closeModal('cambiarEstadoModal');
+    showToast("Estado actualizado a " + (statusMeta[newStatus]?.label || newStatus));
+  }
+
+  function openBajaModal() {
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+    document.getElementById('bajaBookFolio').textContent = '#' + book.folio;
+    document.getElementById('bajaBookTitle').textContent = book.title;
+    document.getElementById('bajaBookAuthor').textContent = 'Autor: ' + book.author;
+    document.getElementById('bajaBookShelf').textContent = 'Estante ' + book.shelf;
+    closeModal('fichaModal');
+    openModal('bajaConfirmModal');
+  }
+
+  function submitBajaPatrimonial() {
+    const book = booksCatalogData[activeBookId];
+    if (!book) return;
+    book.status = 'baja';
+    updateCardVisual(activeBookId);
+    updateMetrics();
+    closeModal('bajaConfirmModal');
+    showToast("Ejemplar puesto en proceso de baja");
+  }
+
+  function updateCardVisual(id) {
+    const book = booksCatalogData[id];
+    const card = document.querySelector(`.book-card[data-book-id="${id}"]`);
+    if (!card || !book) return;
+
+    card.setAttribute('data-status', book.status);
+    const meta = statusMeta[book.status] || statusMeta['disponible'];
+
+    const badge = card.querySelector('.card-status-badge');
+    if (badge) badge.className = `card-status-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold border flex items-center gap-1.5 ${meta.badgeClass}`;
+
+    const dot = card.querySelector('.card-status-dot');
+    if (dot) dot.className = `card-status-dot w-1.5 h-1.5 rounded-full ${meta.dotClass}`;
+
+    const label = card.querySelector('.card-status-label');
+    if (label) label.textContent = meta.label;
+
+    const folioEl = card.querySelector('.card-book-folio');
+    if (folioEl) folioEl.textContent = '#' + book.folio;
+
+    const titleEl = card.querySelector('.card-book-title');
+    if (titleEl) titleEl.textContent = book.title;
+
+    const authorEl = card.querySelector('.card-book-author');
+    if (authorEl) authorEl.innerHTML = `<span class="font-semibold text-carbon">Autor:</span> ${book.author}`;
+
+    const noteEl = card.querySelector('.card-book-note');
+    if (noteEl) noteEl.textContent = book.note;
+
+    const deweyEl = card.querySelector('.card-book-dewey');
+    if (deweyEl) deweyEl.textContent = `Dewey: ${book.dewey}`;
+
+    const cutterEl = card.querySelector('.card-book-cutter');
+    if (cutterEl) cutterEl.textContent = `Cutter: ${book.cutter}`;
+
+    const shelfEl = card.querySelector('.card-book-shelf');
+    if (shelfEl) shelfEl.textContent = `Estante ${book.shelf}`;
+  }
+
+  function updateMetrics() {
+    let disp = 0, prest = 0, rep = 0, cat = 0, baja = 0;
+    Object.values(booksCatalogData).forEach(b => {
+      if (b.status === 'disponible') disp++;
+      else if (b.status === 'prestado') prest++;
+      else if (b.status === 'reparacion') rep++;
+      else if (b.status === 'catalogo') cat++;
+      else if (b.status === 'baja') baja++;
+    });
+    const dispEl = document.getElementById('metricDisponibles');
+    if (dispEl) dispEl.textContent = (5087 + disp).toLocaleString();
+    const prestEl = document.getElementById('metricPrestados');
+    if (prestEl) prestEl.textContent = (83 + prest).toLocaleString();
+    const repEl = document.getElementById('metricReparacion');
+    if (repEl) repEl.textContent = (13 + rep).toLocaleString();
+    const catEl = document.getElementById('metricCatalogo');
+    if (catEl) catEl.textContent = (46 + cat).toLocaleString();
+    const bajaEl = document.getElementById('metricBaja');
+    if (bajaEl) bajaEl.textContent = (5 + baja).toLocaleString();
+  }
+
+  function submitNuevoEstante() {
+    const input = document.getElementById('codigoEstanteInput');
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+    closeModal('estanteModal');
+    showToast(`Estante ${val} registrado con éxito`);
+  }
+
+  function submitNuevoTema() {
+    const input = document.getElementById('nombreTemaInput');
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+    closeModal('temasModal');
+    showToast(`Tema "${val}" registrado con éxito`);
+  }
+
+  function openNewBookModal() {
+    openModal('nuevoEjemplarModal');
+  }
+
+  function submitNuevoEjemplar() {
+    const title = document.getElementById('nuevoTituloInput').value.trim();
+    closeModal('nuevoEjemplarModal');
+    showToast(`Ejemplar "${title || 'Nuevo'}" registrado con éxito`);
+  }
+
+  function filterBooks() {
+    const term = (document.getElementById('searchKeyword')?.value || '').toLowerCase().trim();
+    const cards = document.querySelectorAll('.book-card');
+    cards.forEach(card => {
+      const txt = card.textContent.toLowerCase();
+      if (!term || txt.includes(term)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['fichaModal', 'estanteModal', 'temasModal', 'editarFichaModal', 'cambiarEstadoModal', 'nuevoEjemplarModal', 'bajaConfirmModal'].forEach(id => closeModal(id));
+      }
+    });
+  });
+</script>
+
+
+
+
+</body></html>

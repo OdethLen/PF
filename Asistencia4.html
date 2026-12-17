@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-tint":"#435e91","on-tertiary-fixed":"#00201d","primary-container":"#1b396a","on-surface-variant":"#44474f","on-tertiary-fixed-variant":"#005049","on-secondary":"#ffffff","error-container":"#ffdad6","inverse-primary":"#acc7ff","background":"#f8f9ff","inverse-surface":"#213145","surface-container-low":"#eff4ff","on-tertiary-container":"#44b5a8","primary":"#002351","error":"#ba1a1a","tertiary-container":"#00423c","on-primary-fixed-variant":"#2a4678","surface-container-high":"#dce9ff","tertiary":"#002a26","secondary-fixed-dim":"#e9c176","surface-variant":"#d3e4fe","surface":"#f8f9ff","outline":"#747780","primary-fixed-dim":"#acc7ff","on-error":"#ffffff","secondary-fixed":"#ffdea5","surface-container-lowest":"#ffffff","primary-fixed":"#d7e2ff","surface-dim":"#cbdbf5","on-error-container":"#93000a","surface-container-highest":"#d3e4fe","on-secondary-fixed-variant":"#5d4201","secondary":"#775a19","surface-bright":"#f8f9ff","secondary-container":"#fed488","on-primary-fixed":"#001a40","surface-container":"#e5eeff","on-secondary-container":"#785a1a","on-surface":"#0b1c30","outline-variant":"#c4c6d0","inverse-on-surface":"#eaf1ff","on-tertiary":"#ffffff","tertiary-fixed":"#89f5e7","on-secondary-fixed":"#261900","tertiary-fixed-dim":"#6bd8cb","on-primary-container":"#89a4dc","on-background":"#0b1c30","on-primary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-md":"1rem","margin":"2rem","space-xl":"2.5rem"},"fontFamily":{"body-lg":["Inter"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"],"display-hero":["Plus Jakarta Sans"],"citation-code":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"]},"fontSize":{"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"display-hero":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"citation-code":["13px",{"lineHeight":"20px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen antialiased"><aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary text-on-primary z-50 flex flex-col justify-between p-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm pb-space-md border-b border-on-primary/10"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-on-primary leading-tight">ITSM</span><span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider">Sistema Bibliotecario</span></div></div><button class="w-full flex items-center justify-center gap-space-sm bg-secondary text-on-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-all py-space-sm px-space-md rounded-lg font-label-lg text-label-lg shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Añadir Estante</span></button><nav class="flex flex-col gap-space-xs mt-space-sm" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="inventario" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Inventario</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="circulacion-y-prestamos" href="#"><span class="material-symbols-outlined text-[20px]">swap_horiz</span><span>Circulación y Préstamos</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="registro-de-asistencia" href="#"><span class="material-symbols-outlined text-[20px]">table_chart</span><span>Registro de Asistencia</span></a></nav></div><div class="pt-space-md border-t border-on-primary/10 flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col overflow-hidden"><span class="font-label-md text-label-md text-on-primary truncate">Lic. M. Rodríguez</span><span class="font-label-sm text-label-sm text-primary-fixed-dim truncate">Bibliotecario en Turno</span></div></div><span class="material-symbols-outlined text-on-primary-container cursor-pointer hover:text-on-primary text-[20px]">logout</span></div></aside><div class="pl-72 flex flex-col min-h-screen bg-background"><header class="w-full px-space-xl pt-space-lg pb-space-md flex flex-col gap-space-xs bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between"><div class="flex flex-col"><h1 class="font-headline-lg text-headline-lg text-primary">Biblioteca Tec Monclova</h1></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-600"></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Servicio Activo • Sala General</span></div></div></div></header><main class="w-full flex-1 px-space-xl py-space-lg bg-background"><div class="flex flex-col w-full gap-space-lg">
+<!-- Dynamic Notification Toast (Hidden by default, triggered on add) -->
+<div class="fixed top-6 right-8 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 ease-out flex items-center gap-space-md bg-primary text-on-primary px-space-lg py-space-md rounded-xl shadow-xl border-l-4 border-secondary-fixed" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-fixed text-[26px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary">Visita registrada exitosamente</span>
+<span class="font-body-sm text-body-sm text-primary-fixed" id="toastDetails">Registro añadido a la bitácora institucional</span>
+</div>
+</div>
+<!-- Header Banner Section with TecNM Institutional Identity -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-space-md">
+
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">TecNM • Campus Monclova</span>
+
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mt-0.5">Registro de Asistencias y Visitas Diarias</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Control de afluencia, consulta en sala de lectura, módulos virtuales y aulas magnas.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-start md:self-auto">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-lg">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Periodo Vigente</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">Ago - Dic 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Section: 'Nueva Visita' Registration Form Card (Inspired by Reference System) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Distinctive Header Strip matching Reference Green/Teal Tone with institutional polish -->
+<div class="bg-primary-container px-space-lg py-space-md flex items-center justify-between text-on-primary"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[22px]">how_to_reg</span><h3 class="font-headline-sm text-headline-sm text-on-primary tracking-wide">Nueva Visita</h3></div></div>
+<!-- Form Content Body -->
+<form class="p-space-lg flex flex-col gap-space-lg" id="attendanceForm" onsubmit="event.preventDefault(); handleRegisterVisit();">
+<!-- Row 1: Fecha & Turno -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-7 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="fechaInput">
+<span class="material-symbols-outlined text-primary text-[18px]">event</span>
+            Fecha:
+          </label>
+<div class="relative">
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary shadow-inner pr-10" id="fechaInput" required="" type="text" value="23 de Noviembre, 2026">
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant text-[20px] pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="turnoSelect">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
+            Turno:
+          </label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary appearance-none cursor-pointer pr-10" id="turnoSelect"><option selected="" value="Matutino">Matutino</option>
+<option value="Vespertino">Vespertino</option></select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Búsqueda Usuario + Chip Preview Card -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="usuarioSearchInput">
+<span class="material-symbols-outlined text-primary text-[18px]">person</span>
+          Nombre del Visitante:
+        </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+</div>
+<input autocomplete="off" class="w-full h-11 pl-11 pr-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary shadow-inner" id="usuarioSearchInput" oninput="handleUserSearchInput(this.value)" placeholder="Ej. Juan Carlos Pérez Morales" required="" type="text" value="Carlos Alberto Mendoza Rivas">
+</div>
+</div><div class="flex flex-col gap-space-xs">
+  <span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">assignment_ind</span>
+    Tipo de Visitante:</span>
+  <div class="flex flex-wrap gap-2.5 pt-1" id="roleSelectorContainer"><button class="px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary text-on-primary flex items-center gap-2" data-role="Alumno" type="button">
+      <span class="material-symbols-outlined text-[18px]">school</span>
+      <span>Alumno</span>
+    </button>
+    <button class="px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-role="Docente" type="button">
+      <span class="material-symbols-outlined text-[18px]">badge</span>
+      <span>Docente</span>
+    </button>
+    <button class="px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-role="Administrativo" type="button">
+      <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+      <span>Administrativo</span>
+    </button>
+    <button class="px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-role="Otro" type="button">
+      <span class="material-symbols-outlined text-[18px]">person_outline</span>
+      <span>Otro</span>
+    </button></div>
+</div>
+<!-- Row 3: Servicio / Motivo (Pill chips like reference) -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">category</span>
+          Servicio / Motivo:
+        </span>
+<div class="flex flex-wrap gap-2.5 pt-1" id="serviceButtonContainer">
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary text-on-primary flex items-center gap-2" data-service="Presencial" onclick="selectService('Presencial')" type="button"><span class="material-symbols-outlined text-[18px]">menu_book</span>
+            Presencial</button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-service="Virtual" onclick="selectService('Virtual')" type="button">
+<span class="material-symbols-outlined text-[18px]">computer</span>
+            Virtual
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-service="Reunión" onclick="selectService('Reunión')" type="button">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+            Reunión
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-service="Clase" onclick="selectService('Clase')" type="button">
+<span class="material-symbols-outlined text-[18px]">co_present</span>
+            Clase
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-service="Mantenimiento" onclick="selectService('Mantenimiento')" type="button">
+<span class="material-symbols-outlined text-[18px]">build</span>
+            Mantenimiento
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2" data-service="Otra" onclick="selectService('Otra')" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+            Otra
+          </button>
+</div>
+</div>
+<!-- Row 4: Registrar Grupo & Cantidad -->
+<div class="flex flex-col gap-space-xs"><label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="notaObservacionInput"><span class="material-symbols-outlined text-primary text-[18px]">notes</span>Nota / Observaciones:</label><div class="relative"><input autocomplete="off" class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary shadow-inner" id="notaObservacionInput" placeholder="Ej. Préstamo de equipo, consulta específica de tesis, etc. (Opcional)" type="text"></div></div><div class="flex items-center gap-space-md pt-1 pb-1">
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary focus:ring-offset-0 bg-surface-container cursor-pointer" id="registrarGrupoCheck" onchange="toggleGroupQuantity(this.checked)" type="checkbox" placeholder="on" value="">
+<span class="font-label-lg text-label-lg text-on-surface font-medium">Registrar grupo</span>
+</label>
+<div class="flex items-center gap-space-xs" id="groupQuantityWrapper">
+<label class="font-body-md text-body-md text-on-surface-variant" for="cantidadGrupoInput">Cantidad:</label>
+<input class="w-20 h-10 px-space-sm text-center rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" id="cantidadGrupoInput" max="60" min="1" type="number" value="1" disabled="">
+</div>
+</div>
+<!-- Main Action Submit Button -->
+<div>
+<button class="w-full h-12 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold shadow-md flex items-center justify-center gap-space-sm transition-all duration-150 transform active:scale-[0.99]" type="submit">
+<span class="material-symbols-outlined text-[22px]">how_to_reg</span>
+<span>Registrar Visita</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Bottom Section: 'Historial y Registro de Visitas' with Time Range Selectors & Live Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col gap-space-md p-space-lg">
+<!-- Table Header & Metric Chips Row -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">history</span>
+<h3 class="font-headline-md text-headline-md text-primary font-semibold">Historial de Visitas Registradas</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Auditoría en tiempo real para acreditaciones y reportes del Tecnológico de Monclova.</p>
+</div>
+<!-- Metric Pills matching Reference Look -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="bg-surface-container-low px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Total periodo:</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="metricTotal">14</span>
+</div>
+<div class="bg-surface-container-low px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Matutino:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="metricMatutino">11</span>
+</div>
+<div class="bg-surface-container-low px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Vespertino:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="metricVespertino">3</span>
+</div>
+</div>
+</div>
+<!-- Time Period Filter Bar (Explicit User Requirement) -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+  <div class="flex flex-wrap items-center gap-4">
+    <div class="flex items-center gap-2">
+      <span class="font-label-lg text-label-lg text-primary font-bold flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[18px]">date_range</span>
+        Periodo de consulta:
+      </span>
+      <div class="flex items-center gap-2">
+        <input class="h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="filtroDesde" type="date" value="2026-11-23">
+        <span class="font-body-sm text-body-sm text-on-surface-variant">al</span>
+        <input class="h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="filtroHasta" type="date" value="2026-11-23">
+      </div>
+      <button class="h-10 px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5 shrink-0" onclick="applyDateFilter()" type="button">
+        <span class="material-symbols-outlined text-[18px]">filter_alt</span>
+        <span>Filtrar</span>
+      </button>
+    </div>
+    <div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-lg shadow-sm">
+      <button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold bg-primary text-on-primary" onclick="setFilterPreset('hoy')" type="button">Hoy</button>
+      <button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container" onclick="setFilterPreset('semana')" type="button">Semana</button>
+      <button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container" onclick="setFilterPreset('mes')" type="button">Mes</button>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+    <button class="h-10 px-4 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-primary font-label-lg text-label-lg shadow-sm transition-all flex items-center gap-1.5" onclick="exportToCSV()" title="Exportar asistencias a hoja de cálculo" type="button">
+      <span class="material-symbols-outlined text-emerald-700 text-[18px]">download</span>
+      <span>Exportar CSV</span>
+    </button>
+  </div>
+</div>
+<!-- Attendance Table Container -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse" id="visitasTable">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-md">Fecha</th>
+<th class="py-space-md px-space-md">Hora</th>
+
+<th class="py-space-md px-space-md">Nombre</th>
+<th class="py-space-md px-space-md">Carrera&nbsp;</th>
+<th class="py-space-md px-space-md">Servicio</th>
+<th class="py-space-md px-space-md text-center">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-md text-body-md text-on-surface" id="tableBody"><!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">09:01 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">Carlos Alberto Mendoza Rivas</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Ing. Informática</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 text-blue-800">
+      <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Presencial
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">09:15 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">Ing. Roberto Hernández D.</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-amber-900 font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">badge</span> Docente
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Informática / Docente Titular</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-amber-100 text-amber-900">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Clase
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">09:30 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">Ana Sofía Garza V.</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Ing. Informática</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-emerald-100 text-emerald-800">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Virtual
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">10:05 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">Luis Fernando Ramos P.</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Ing. Gestión Empresarial</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-purple-100 text-purple-800">
+      <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span> Reunión
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">10:45 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">María José Torres G.</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Ing. Industrial</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 text-blue-800">
+      <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Presencial
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+  <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">23/11/2026</td>
+  <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">11:20 AM</td>
+  
+  <td class="py-3 px-space-md">
+    <div class="flex flex-col">
+      <span class="font-label-lg text-label-lg text-on-surface font-semibold">Téc. Jaime Villarreal C.</span>
+      <span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-slate-800 font-medium mt-0.5">
+        <span class="material-symbols-outlined text-[14px]">corporate_fare</span> Administrativo
+      </span>
+    </div>
+  </td>
+  <td class="py-3 px-space-md text-on-surface-variant"><span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">Soporte Técnico / TI</span></td>
+  <td class="py-3 px-space-md">
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-slate-200 text-slate-800">
+      <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> Mantenimiento
+    </span>
+  </td>
+  <td class="py-3 px-space-md text-center">
+    <button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+      <span class="material-symbols-outlined text-[18px]">cancel</span>
+    </button>
+  </td>
+</tr></tbody>
+</table>
+</div>
+<!-- Table Footer: Pagination & Records Summary -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-sm">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        Mostrando <span class="font-semibold text-on-surface">1 - 6</span> de <span class="font-semibold text-on-surface" id="totalRecordsCount">14</span> visitas registradas
+      </div>
+<!-- Clean Academic Pagination -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-lowest transition-colors" title="Página anterior" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold bg-primary text-on-primary shadow-sm" type="button">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold text-on-surface hover:bg-surface-container-lowest transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold text-on-surface hover:bg-surface-container-lowest transition-colors" type="button">3</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-lowest transition-colors" title="Página siguiente" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Script to manage Form, Quick User Search and Table Operations -->
+<script>
+  // State for Service Selection
+  let currentService = 'Física';
+
+  // Sample User Database for Quick Match
+  const sampleUsers = {
+    '20570142': {
+      matricula: '20570142',
+      nombre: 'Carlos Alberto Mendoza Rivas',
+      rol: 'Ing. Sistemas Computacionales | Alumno | Masculino',
+      shortRol: 'Ing. Sistemas / Alumno'
+    },
+    'DOC-0841': {
+      matricula: 'DOC-0841',
+      nombre: 'Ing. Roberto Hernández D.',
+      rol: 'Ingeniería en Sistemas | Docente Titular B | Turno Mixto',
+      shortRol: 'Sistemas / Docente'
+    },
+    '21570389': {
+      matricula: '21570389',
+      nombre: 'Ana Sofía Garza V.',
+      rol: 'Ing. Sistemas Computacionales | Alumna | Femenino',
+      shortRol: 'Ing. Sistemas / Alumna'
+    },
+    '22570014': {
+      matricula: '22570014',
+      nombre: 'Luis Fernando Ramos P.',
+      rol: 'Ing. Gestión Empresarial | Alumno | Masculino',
+      shortRol: 'Ing. Gestión Empresarial / Alumno'
+    }
+  };
+
+  // Service Selection Logic
+  function selectService(serviceName) {
+    currentService = serviceName;
+    const buttons = document.querySelectorAll('.service-pill');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-service') === serviceName) {
+        btn.className = 'service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary text-on-primary flex items-center gap-2';
+      } else {
+        btn.className = 'service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center gap-2';
+      }
+    });
+  }
+
+  // Toggle Group Quantity Field
+  function toggleGroupQuantity(isChecked) {
+    const input = document.getElementById('cantidadGrupoInput');
+    if (input) {
+      input.disabled = !isChecked;
+      if (isChecked && input.value <= 1) {
+        input.value = 5;
+      } else if (!isChecked) {
+        input.value = 1;
+      }
+    }
+  }
+
+  // Live Student Search Preview
+  function handleUserSearchInput(query) {
+    const cleanQuery = query.trim();
+    const previewName = document.getElementById('previewName');
+    const previewCareer = document.getElementById('previewCareer');
+    const previewTag = document.getElementById('previewTag');
+    const box = document.getElementById('userVerificationBox');
+
+    if (sampleUsers[cleanQuery]) {
+      const u = sampleUsers[cleanQuery];
+      previewName.textContent = u.nombre;
+      previewCareer.textContent = `${u.matricula} | ${u.rol}`;
+      previewTag.textContent = 'Matrícula Verificada';
+      previewTag.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800';
+    } else if (cleanQuery.length >= 3) {
+      previewName.textContent = cleanQuery;
+      previewCareer.textContent = `Búsqueda manual: ${cleanQuery} | Estudiante no indexado en caché local`;
+      previewTag.textContent = 'Registro Manual';
+      previewTag.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900';
+    } else {
+      previewName.textContent = 'Ingrese matrícula o apellido';
+      previewCareer.textContent = 'Ejemplo: 20570142, DOC-0841 o Carlos Alberto';
+      previewTag.textContent = 'En espera...';
+      previewTag.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant';
+    }
+  }
+
+  // Get color badges for services
+  function getServiceBadgeHTML(service) {
+    switch (service) {
+      case 'Física':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 text-blue-800"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>Física</span>';
+      case 'Virtual':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Virtual</span>';
+      case 'Reunión':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-purple-100 text-purple-800"><span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>Reunión</span>';
+      case 'Clase':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-amber-100 text-amber-900"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Clase</span>';
+      case 'Mantenimiento':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-slate-200 text-slate-800"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Mantenimiento</span>';
+      default:
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-surface-container text-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>${service}</span>`;
+    }
+  }
+
+  // Register New Visit to Table
+  function handleRegisterVisit() {
+    const inputUser = document.getElementById('usuarioSearchInput').value.trim();
+    const turno = document.getElementById('turnoSelect').value;
+    const isGroup = document.getElementById('registrarGrupoCheck').checked;
+    const groupCount = document.getElementById('cantidadGrupoInput').value;
+
+    let matricula = inputUser || '20570142';
+    let nombre = 'Carlos Alberto Mendoza Rivas';
+    let carrera = 'Ing. Sistemas / Alumno';
+
+    if (sampleUsers[inputUser]) {
+      const u = sampleUsers[inputUser];
+      matricula = u.matricula;
+      nombre = u.nombre;
+      carrera = u.shortRol;
+    } else if (inputUser.length > 0) {
+      matricula = inputUser.length <= 9 ? inputUser.toUpperCase() : 'VIS-' + Math.floor(1000 + Math.random() * 9000);
+      nombre = inputUser;
+      carrera = 'Estudiante General';
+    }
+
+    if (isGroup && parseInt(groupCount) > 1) {
+      nombre += ` (Grupo: +${groupCount} pers.)`;
+    }
+
+    // Format Current Time
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes} ${ampm}`;
+
+    // Format Current Date
+    const day = now.getDate().toString().padStart(2, '0');
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const formattedDate = `${day}/${month}/${now.getFullYear()}`;
+
+    // Prepend Row to Table
+    const tbody = document.getElementById('tableBody');
+    const newTr = document.createElement('tr');
+    newTr.className = 'hover:bg-surface-container-low/60 transition-colors animate-pulse';
+    newTr.innerHTML = `
+      <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">${formattedDate}</td>
+      <td class="py-3 px-space-md font-label-md text-label-md text-primary font-semibold whitespace-nowrap">${formattedTime}</td>
+      <td class="py-3 px-space-md font-citation-code text-citation-code font-medium text-on-surface">${matricula}</td>
+      <td class="py-3 px-space-md font-label-lg text-label-lg text-on-surface font-semibold">${nombre}</td>
+      <td class="py-3 px-space-md text-on-surface-variant">
+        <span class="inline-block bg-surface-container px-2 py-0.5 rounded text-[12px]">${carrera}</span>
+      </td>
+      <td class="py-3 px-space-md">${getServiceBadgeHTML(currentService)}</td>
+      <td class="py-3 px-space-md text-center">
+        <button type="button" onclick="deleteRow(this)" title="Anular o cancelar registro" class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant hover:text-error inline-flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[18px]">cancel</span>
+        </button>
+      </td>
+    `;
+
+    tbody.insertBefore(newTr, tbody.firstChild);
+    setTimeout(() => newTr.classList.remove('animate-pulse'), 1000);
+
+    // Update Counter Badges
+    const metricTotal = document.getElementById('metricTotal');
+    const metricMatutino = document.getElementById('metricMatutino');
+    const metricVespertino = document.getElementById('metricVespertino');
+    const totalRecords = document.getElementById('totalRecordsCount');
+
+    let currentTotal = parseInt(metricTotal.textContent) + 1;
+    metricTotal.textContent = currentTotal;
+    totalRecords.textContent = currentTotal;
+
+    if (turno === 'Matutino') {
+      metricMatutino.textContent = parseInt(metricMatutino.textContent) + 1;
+    } else {
+      metricVespertino.textContent = parseInt(metricVespertino.textContent) + 1;
+    }
+
+    // Trigger Notification Toast
+    showToast(`Registrado: ${nombre} (${currentService} - Turno ${turno})`);
+
+    // Reset Group Check
+    document.getElementById('registrarGrupoCheck').checked = false;
+    toggleGroupQuantity(false);
+  }
+
+  // Delete / Cancel Row
+  function deleteRow(btn) {
+    const row = btn.closest('tr');
+    if (confirm('¿Desea anular esta entrada del registro de asistencias?')) {
+      row.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+      setTimeout(() => {
+        row.remove();
+        const metricTotal = document.getElementById('metricTotal');
+        const count = Math.max(0, parseInt(metricTotal.textContent) - 1);
+        metricTotal.textContent = count;
+        document.getElementById('totalRecordsCount').textContent = count;
+        showToast('El registro ha sido anulado de la bitácora activa.');
+      }, 300);
+    }
+  }
+
+  // Toast Function
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const details = document.getElementById('toastDetails');
+    details.textContent = message;
+    toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-[-100px]', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3500);
+  }
+
+  // Preset Filters
+  function setFilterPreset(preset) {
+    const buttons = document.querySelectorAll('.preset-btn');
+    buttons.forEach(b => {
+      b.className = 'preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant hover:bg-surface-container';
+    });
+    event.target.className = 'preset-btn px-3 py-1 rounded text-[12px] font-semibold bg-primary text-on-primary';
+
+    const hoy = '2026-11-23';
+    const inputDesde = document.getElementById('filtroDesde');
+    const inputHasta = document.getElementById('filtroHasta');
+
+    if (preset === 'hoy') {
+      inputDesde.value = hoy;
+      inputHasta.value = hoy;
+    } else if (preset === 'semana') {
+      inputDesde.value = '2026-11-17';
+      inputHasta.value = hoy;
+    } else if (preset === 'mes') {
+      inputDesde.value = '2026-11-01';
+      inputHasta.value = hoy;
+    }
+    applyDateFilter();
+  }
+
+  function applyDateFilter() {
+    const desde = document.getElementById('filtroDesde').value;
+    const hasta = document.getElementById('filtroHasta').value;
+    showToast(`Filtro aplicado del ${desde} al ${hasta}`);
+  }
+
+  function exportToCSV() {
+    showToast('Generando reporte institucional en formato CSV...');
+  }
+</script></main></div>
+
+
+
+
+
+
+</body></html>

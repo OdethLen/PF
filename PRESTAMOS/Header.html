@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Banner Superior Institucional - Biblioteca Tec Monclova</title>
+<!-- Carga de Tailwind CSS v3 con plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Font: Plus Jakarta Sans e Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#002554',
+              hover: '#001a3d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="banner-custom-styles">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f7fa] min-h-screen flex flex-col justify-start">
+<!-- BEGIN: InstitutionalTopBanner -->
+<header class="w-full bg-white border-b border-slate-200/80 shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] sticky top-0 z-50 transition-all duration-200" data-purpose="top-navigation-banner" id="institutional-header">
+<div class="max-w-[1440px] mx-auto h-[68px] sm:h-[72px] px-6 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
+<!-- Lado Izquierdo: Título Institucional -->
+<div class="flex items-center space-x-3">
+<h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#002554] select-none hover:opacity-95 transition-opacity" data-purpose="institution-title">
+          Biblioteca Tec Monclova
+        </h1>
+</div>
+<!-- Lado Derecho: Controles e Indicador de Estado -->
+
+</div>
+</header>
+<!-- END: InstitutionalTopBanner -->
+
+
+</body></html>

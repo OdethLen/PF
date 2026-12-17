@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-tint":"#435e91","on-tertiary-fixed":"#00201d","primary-container":"#1b396a","on-surface-variant":"#44474f","on-tertiary-fixed-variant":"#005049","on-secondary":"#ffffff","error-container":"#ffdad6","inverse-primary":"#acc7ff","background":"#f8f9ff","inverse-surface":"#213145","surface-container-low":"#eff4ff","on-tertiary-container":"#44b5a8","primary":"#002351","error":"#ba1a1a","tertiary-container":"#00423c","on-primary-fixed-variant":"#2a4678","surface-container-high":"#dce9ff","tertiary":"#002a26","secondary-fixed-dim":"#e9c176","surface-variant":"#d3e4fe","surface":"#f8f9ff","outline":"#747780","primary-fixed-dim":"#acc7ff","on-error":"#ffffff","secondary-fixed":"#ffdea5","surface-container-lowest":"#ffffff","primary-fixed":"#d7e2ff","surface-dim":"#cbdbf5","on-error-container":"#93000a","surface-container-highest":"#d3e4fe","on-secondary-fixed-variant":"#5d4201","secondary":"#775a19","surface-bright":"#f8f9ff","secondary-container":"#fed488","on-primary-fixed":"#001a40","surface-container":"#e5eeff","on-secondary-container":"#785a1a","on-surface":"#0b1c30","outline-variant":"#c4c6d0","inverse-on-surface":"#eaf1ff","on-tertiary":"#ffffff","tertiary-fixed":"#89f5e7","on-secondary-fixed":"#261900","tertiary-fixed-dim":"#6bd8cb","on-primary-container":"#89a4dc","on-background":"#0b1c30","on-primary":"#ffffff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-md":"1rem","margin":"2rem","space-xl":"2.5rem"},"fontFamily":{"body-lg":["Inter"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"],"display-hero":["Plus Jakarta Sans"],"citation-code":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"]},"fontSize":{"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"display-hero":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"citation-code":["13px",{"lineHeight":"20px","letterSpacing":"0","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface dark:bg-[#0b1320] font-body-md text-body-md text-on-surface dark:text-slate-100 min-h-screen antialiased transition-colors duration-200"><aside class="fixed left-0 top-0 bottom-0 w-72 bg-primary dark:bg-[#071529] text-on-primary z-50 flex flex-col justify-between p-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:border-r dark:border-slate-800"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm pb-space-md border-b border-on-primary/10"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-on-primary leading-tight">ITSM</span><span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider">Sistema Bibliotecario</span></div></div><button class="w-full flex items-center justify-center gap-space-sm bg-secondary text-on-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-all py-space-sm px-space-md rounded-lg font-label-lg text-label-lg shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Añadir Estante</span></button><nav class="flex flex-col gap-space-xs mt-space-sm" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="inventario" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Inventario</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="circulacion-y-prestamos" href="#"><span class="material-symbols-outlined text-[20px]">swap_horiz</span><span>Circulación y Préstamos</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors font-label-lg text-label-lg" data-path="registro-de-asistencia" href="#"><span class="material-symbols-outlined text-[20px]">table_chart</span><span>Registro de Asistencia</span></a></nav></div><div class="pt-space-md border-t border-on-primary/10 flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container dark:bg-slate-700 flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col overflow-hidden"><span class="font-label-md text-label-md text-on-primary truncate">Lic. M. Rodríguez</span><span class="font-label-sm text-label-sm text-primary-fixed-dim truncate">Bibliotecario en Turno</span></div></div><span class="material-symbols-outlined text-on-primary-container cursor-pointer hover:text-on-primary text-[20px]">logout</span></div></aside><div class="pl-72 flex flex-col min-h-screen bg-background dark:bg-[#0b1320] transition-colors duration-200"><header class="w-full px-space-xl pt-space-lg pb-space-md flex flex-col gap-space-xs bg-surface-container-lowest dark:bg-[#131d31] shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:border-b dark:border-slate-800 transition-colors duration-200"><div class="flex items-center justify-between"><div class="flex flex-col"><h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim">Biblioteca Tec Monclova</h1></div><div class="flex items-center gap-space-sm"><!-- Dark Mode Toggle Button --><button aria-label="Cambiar modo de tema" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-low dark:bg-[#1b2842] border border-outline-variant/30 dark:border-slate-700 text-on-surface dark:text-slate-200 hover:bg-surface-container dark:hover:bg-slate-700 transition-all shadow-sm cursor-pointer select-none" id="themeToggleBtn" onclick="toggleDarkMode()" type="button"><span class="material-symbols-outlined text-[18px] text-amber-500 dark:text-amber-400" id="themeToggleIcon">dark_mode</span><span class="font-label-sm text-label-sm font-semibold" id="themeToggleText">Modo Oscuro</span></button><div class="flex items-center gap-space-xs bg-surface-container-low dark:bg-[#1b2842] px-space-md py-space-xs rounded-full border border-transparent dark:border-slate-700"><span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span><span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-300 font-medium">Servicio Activo • Sala General</span></div></div></div></header><main class="w-full flex-1 px-space-xl py-space-lg bg-background dark:bg-[#0b1320] transition-colors duration-200"><div class="flex flex-col w-full gap-space-lg">
+<!-- Dynamic Notification Toast (Hidden by default, triggered on add/edit) -->
+<div class="fixed top-6 right-8 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 ease-out flex items-center gap-space-md bg-primary dark:bg-[#172642] text-on-primary px-space-lg py-space-md rounded-xl shadow-xl border-l-4 border-secondary-fixed dark:border-secondary" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-fixed text-[26px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary">Visita registrada exitosamente</span>
+<span class="font-body-sm text-body-sm text-primary-fixed dark:text-slate-300" id="toastDetails">Registro añadido a la bitácora institucional</span>
+</div>
+</div>
+<!-- Header Banner Section with TecNM Institutional Identity -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest dark:bg-[#131d31] p-space-lg rounded-xl shadow-sm dark:border dark:border-slate-800 transition-colors duration-200">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary dark:text-secondary-fixed-dim font-bold">TecNM • Campus Monclova</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-slate-100 mt-0.5">Registro de Asistencias y Visitas Diarias</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Control de afluencia, consulta en sala de lectura, módulos virtuales y aulas magnas.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 self-start md:self-auto">
+<div class="flex items-center gap-space-xs bg-surface-container-low dark:bg-[#1b2842] px-space-md py-space-sm rounded-lg dark:border dark:border-slate-700/60">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[20px]">calendar_today</span>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase">Periodo Vigente</span>
+<span class="font-label-lg text-label-lg text-primary dark:text-slate-100 font-bold">Ago - Dic 2026</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Section: 'Nueva Visita' Registration Form Card (Inspired by Reference System) -->
+<div class="bg-surface-container-lowest dark:bg-[#131d31] rounded-xl shadow-sm overflow-hidden dark:border dark:border-slate-800 transition-colors duration-200">
+<!-- Distinctive Header Strip matching Reference Green/Teal Tone with institutional polish -->
+<div class="bg-primary-container dark:bg-[#182e52] px-space-lg py-space-md flex items-center justify-between text-on-primary"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[22px]">how_to_reg</span><h3 class="font-headline-sm text-headline-sm text-on-primary tracking-wide">Nueva Visita</h3></div></div>
+<!-- Form Content Body -->
+<form class="p-space-lg flex flex-col gap-space-lg" id="attendanceForm" onsubmit="event.preventDefault(); handleRegisterVisit();">
+<!-- Row 1: Fecha & Turno -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-7 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="fechaInput">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">event</span>
+            Fecha:
+          </label>
+<div class="relative">
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest dark:focus:bg-[#202f4a] focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim shadow-inner dark:border dark:border-slate-700/80 pr-10" id="fechaInput" required="" type="text" value="23 de Noviembre, 2026"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant dark:text-slate-400 text-[20px] pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="turnoSelect">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">schedule</span>
+            Turno:
+          </label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest dark:focus:bg-[#202f4a] focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim appearance-none cursor-pointer pr-10 dark:border dark:border-slate-700/80" id="turnoSelect"><option selected="" value="Matutino">Matutino</option>
+<option value="Vespertino">Vespertino</option></select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant dark:text-slate-400 text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Búsqueda Usuario + Chip Preview Card -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="usuarioSearchInput">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">person</span>
+          Nombre del Visitante:
+        </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[20px]">badge</span>
+</div>
+<input autocomplete="off" class="w-full h-11 pl-11 pr-space-md rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest dark:focus:bg-[#202f4a] focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim shadow-inner dark:border dark:border-slate-700/80" id="usuarioSearchInput" oninput="handleUserSearchInput(this.value)" placeholder="Ej. Juan Carlos Pérez Morales" required="" type="text" value="Carlos Alberto Mendoza Rivas"/>
+</div>
+</div><div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-7 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="carreraSelect">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">school</span>
+      Carrera:
+    </label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest dark:focus:bg-[#202f4a] focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim appearance-none cursor-pointer pr-10 dark:border dark:border-slate-700/80" id="carreraSelect">
+<option selected="" value="Ing. Informática">Ing. Informática</option>
+<option value="Ing. Gestión Empresarial">Ing. Gestión Empresarial</option>
+<option value="Ing. Mecánica">Ing. Mecánica</option>
+<option value="Ing. Mecatrónica">Ing. Mecatrónica</option>
+<option value="Ing. Electrónica">Ing. Electrónica</option>
+<option value="Ing. Industrial">Ing. Industrial</option>
+<option value="Ing. Energías Renovables">Ing. Energías Renovables</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant dark:text-slate-400 text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">wc</span>
+      Género:
+    </span>
+<div class="flex items-center gap-2.5 h-11" id="genderButtonContainer">
+<button class="gender-btn px-4 py-2 rounded-lg font-label-lg text-label-lg font-semibold transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-1.5 flex-1 justify-center" onclick="selectGender(this, 'Masculino')" type="button">
+<span>♂</span>
+<span>Masculino</span>
+</button>
+<button class="gender-btn px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] flex items-center gap-1.5 flex-1 justify-center dark:border dark:border-slate-700/70" onclick="selectGender(this, 'Femenino')" type="button">
+<span>♀</span>
+<span>Femenino</span>
+</button>
+</div>
+</div>
+</div><div class="flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">assignment_ind</span>
+    Tipo de Visitante:</span>
+<div class="flex flex-wrap gap-2.5 pt-1" id="roleSelectorContainer"><button class="role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-2" data-role="Alumno" onclick="selectRole('Alumno')" type="button">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Alumno</span>
+</button>
+<button class="role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-role="Docente" onclick="selectRole('Docente')" type="button">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Docente</span>
+</button>
+<button class="role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-role="Administrativo" onclick="selectRole('Administrativo')" type="button">
+<span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+<span>Administrativo</span>
+</button>
+<button class="role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-role="Otro" onclick="selectRole('Otro')" type="button">
+<span class="material-symbols-outlined text-[18px]">person_outline</span>
+<span>Otro</span>
+</button></div>
+</div>
+<!-- Row 3: Servicio / Motivo (Pill chips like reference) -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">category</span>
+          Servicio / Motivo:
+        </span>
+<div class="flex flex-wrap gap-2.5 pt-1" id="serviceButtonContainer">
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-2" data-service="Presencial" onclick="selectService('Presencial')" type="button"><span class="material-symbols-outlined text-[18px]">menu_book</span>
+            Presencial</button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-service="Virtual" onclick="selectService('Virtual')" type="button">
+<span class="material-symbols-outlined text-[18px]">computer</span>
+            Virtual
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-service="Reunión" onclick="selectService('Reunión')" type="button">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+            Reunión
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-service="Clase" onclick="selectService('Clase')" type="button">
+<span class="material-symbols-outlined text-[18px]">co_present</span>
+            Clase
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-service="Mantenimiento" onclick="selectService('Mantenimiento')" type="button">
+<span class="material-symbols-outlined text-[18px]">build</span>
+            Mantenimiento
+          </button>
+<button class="service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2" data-service="Otra" onclick="selectService('Otra')" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+            Otra
+          </button>
+</div>
+</div>
+<!-- Row 4: Registrar Grupo & Cantidad -->
+<div class="flex flex-col gap-space-xs"><label class="font-label-lg text-label-lg text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="notaObservacionInput"><span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">notes</span>Nota / Observaciones:</label><div class="relative"><input autocomplete="off" class="w-full h-11 px-space-md rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest dark:focus:bg-[#202f4a] focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim shadow-inner dark:border dark:border-slate-700/80" id="notaObservacionInput" placeholder="Ej. Préstamo de equipo, consulta específica de tesis, etc. (Opcional)" type="text"/></div></div>
+<!-- Main Action Submit Button -->
+<div>
+<button class="w-full h-12 rounded-lg bg-primary dark:bg-primary-container hover:bg-primary-container dark:hover:bg-[#23467f] text-on-primary font-headline-sm text-headline-sm font-semibold shadow-md flex items-center justify-center gap-space-sm transition-all duration-150 transform active:scale-[0.99]" type="submit">
+<span class="material-symbols-outlined text-[22px]">how_to_reg</span>
+<span>Registrar Visita</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Bottom Section: 'Historial y Registro de Visitas' with Time Range Selectors & Live Table -->
+<div class="bg-surface-container-lowest dark:bg-[#131d31] rounded-xl shadow-sm overflow-hidden flex flex-col gap-space-md p-space-lg dark:border dark:border-slate-800 transition-colors duration-200">
+<!-- Table Header & Metric Chips Row -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[24px]">history</span>
+<h3 class="font-headline-md text-headline-md text-primary dark:text-slate-100 font-semibold">Historial de Visitas Registradas</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Auditoría en tiempo real para acreditaciones y reportes del Tecnológico de Monclova.</p>
+</div>
+<!-- Metric Pills matching Reference Look -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="bg-surface-container-low dark:bg-[#1a263c] px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner dark:border dark:border-slate-700/60">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-semibold">Total periodo:</span>
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-bold" id="metricTotal">14</span>
+</div>
+<div class="bg-surface-container-low dark:bg-[#1a263c] px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner dark:border dark:border-slate-700/60">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-semibold">Matutino:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-slate-100 font-bold" id="metricMatutino">11</span>
+</div>
+<div class="bg-surface-container-low dark:bg-[#1a263c] px-space-md py-2 rounded-lg flex items-center gap-2 shadow-inner dark:border dark:border-slate-700/60">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400 uppercase font-semibold">Vespertino:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-slate-100 font-bold" id="metricVespertino">3</span>
+</div>
+</div>
+</div>
+<!-- Time Period Filter Bar (Explicit User Requirement) -->
+<div class="bg-surface-container-low dark:bg-[#1a263c] p-space-md rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 dark:border dark:border-slate-700/70">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary dark:text-primary-fixed-dim font-bold flex items-center gap-1.5 shrink-0">
+<span class="material-symbols-outlined text-[18px]">date_range</span>
+        Periodo de consulta:
+      </span>
+<div class="flex items-center gap-2">
+<input class="h-10 px-3 rounded-lg bg-surface-container-lowest dark:bg-[#131d31] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim shadow-sm dark:border dark:border-slate-700" id="filtroDesde" type="date" value="2026-11-23"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">al</span>
+<input class="h-10 px-3 rounded-lg bg-surface-container-lowest dark:bg-[#131d31] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim shadow-sm dark:border dark:border-slate-700" id="filtroHasta" type="date" value="2026-11-23"/>
+</div>
+<button class="h-10 px-4 rounded-lg bg-primary dark:bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary-container dark:hover:bg-[#23467f] transition-colors shadow-sm flex items-center gap-1.5 shrink-0" onclick="applyDateFilter()" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Filtrar</span>
+</button>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest dark:bg-[#131d31] p-1 rounded-lg shadow-sm dark:border dark:border-slate-700">
+<button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold bg-primary text-on-primary" onclick="setFilterPreset('hoy')" type="button">Hoy</button>
+<button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-[#202f4a]" onclick="setFilterPreset('semana')" type="button">Semana</button>
+<button class="preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-[#202f4a]" onclick="setFilterPreset('mes')" type="button">Mes</button>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+<button class="h-10 px-4 rounded-lg bg-surface-container-lowest dark:bg-[#131d31] hover:bg-surface-container dark:hover:bg-[#202f4a] text-primary dark:text-slate-100 font-label-lg text-label-lg shadow-sm transition-all flex items-center gap-1.5 dark:border dark:border-slate-700" onclick="exportToCSV()" title="Exportar asistencias a hoja de cálculo" type="button">
+<span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-[18px]">download</span>
+<span>Exportar CSV</span>
+</button>
+</div>
+</div>
+<!-- Attendance Table Container -->
+<div class="overflow-x-auto rounded-lg dark:border dark:border-slate-700/80">
+<table class="w-full text-left border-collapse" id="visitasTable">
+<thead>
+<tr class="bg-surface-container-low dark:bg-[#1a263c] text-on-surface-variant dark:text-slate-300 font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-md">Fecha</th>
+<th class="py-space-md px-space-md">Hora</th>
+<th class="py-space-md px-space-md">Nombre</th>
+<th class="py-space-md px-space-md">Carrera</th>
+<th class="py-space-md px-space-md">Género</th>
+<th class="py-space-md px-space-md">Servicio</th>
+<th class="py-space-md px-space-md text-center">Editar</th>
+<th class="py-space-md px-space-md text-center">Acción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low dark:divide-slate-800 font-body-md text-body-md text-on-surface dark:text-slate-200" id="tableBody"><!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Ing. Informática" data-fecha="23/11/2026" data-genero="Masculino" data-hora="09:01 AM" data-nombre="Carlos Alberto Mendoza Rivas" data-nota="" data-rol="Alumno" data-servicio="Presencial" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">09:01 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">Carlos Alberto Mendoza Rivas</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary dark:text-primary-fixed-dim font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Ing. Informática</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+<span class="text-[13px] font-bold">♂</span> Masculino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-transparent dark:border-blue-800/40">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span> Presencial
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Ing. Informática" data-fecha="23/11/2026" data-genero="Masculino" data-hora="09:15 AM" data-nombre="Ing. Roberto Hernández D." data-nota="Consulta de bibliografía para materia" data-rol="Docente" data-servicio="Clase" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">09:15 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">Ing. Roberto Hernández D.</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-amber-900 dark:text-amber-300 font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">badge</span> Docente
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Informática / Docente Titular</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+<span class="text-[13px] font-bold">♂</span> Masculino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-transparent dark:border-amber-800/40">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span> Clase
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Ing. Informática" data-fecha="23/11/2026" data-genero="Femenino" data-hora="09:30 AM" data-nombre="Ana Sofía Garza V." data-nota="" data-rol="Alumno" data-servicio="Virtual" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">09:30 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">Ana Sofía Garza V.</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary dark:text-primary-fixed-dim font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Ing. Informática</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/40">
+<span class="text-[13px] font-bold">♀</span> Femenino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-transparent dark:border-emerald-800/40">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span> Virtual
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Ing. Gestión Empresarial" data-fecha="23/11/2026" data-genero="Masculino" data-hora="10:05 AM" data-nombre="Luis Fernando Ramos P." data-nota="Mesa de trabajo estudiantil" data-rol="Alumno" data-servicio="Reunión" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">10:05 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">Luis Fernando Ramos P.</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary dark:text-primary-fixed-dim font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Ing. Gestión Empresarial</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+<span class="text-[13px] font-bold">♂</span> Masculino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 border border-transparent dark:border-purple-800/40">
+<span class="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span> Reunión
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Ing. Industrial" data-fecha="23/11/2026" data-genero="Femenino" data-hora="10:45 AM" data-nombre="María José Torres G." data-nota="" data-rol="Alumno" data-servicio="Presencial" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">10:45 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">María José Torres G.</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-primary dark:text-primary-fixed-dim font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">school</span> Alumno
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Ing. Industrial</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/40">
+<span class="text-[13px] font-bold">♀</span> Femenino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-transparent dark:border-blue-800/40">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span> Presencial
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors" data-carrera="Soporte Técnico / TI" data-fecha="23/11/2026" data-genero="Masculino" data-hora="11:20 AM" data-nombre="Téc. Jaime Villarreal C." data-nota="Revisión de cableado estructurado sala 2" data-rol="Administrativo" data-servicio="Mantenimiento" data-turno="Matutino">
+<td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">23/11/2026</td>
+<td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">11:20 AM</td>
+<td class="py-3 px-space-md cell-nombre">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">Téc. Jaime Villarreal C.</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-slate-800 dark:text-slate-300 font-medium mt-0.5 role-text">
+<span class="material-symbols-outlined text-[14px]">corporate_fare</span> Administrativo
+      </span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera"><span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">Soporte Técnico / TI</span></td>
+<td class="py-3 px-space-md whitespace-nowrap cell-genero">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+<span class="text-[13px] font-bold">♂</span> Masculino
+</span>
+</td>
+<td class="py-3 px-space-md cell-servicio">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border border-transparent dark:border-slate-700">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-600 dark:bg-slate-400"></span> Mantenimiento
+    </span>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700" onclick="handleEditRow(this)" title="Editar registro de visita" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+<td class="py-3 px-space-md text-center">
+<button class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors" onclick="deleteRow(this)" title="Anular o cancelar registro" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</td>
+</tr></tbody>
+</table>
+</div>
+<!-- Table Footer: Pagination & Records Summary -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-sm">
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">
+        Mostrando <span class="font-semibold text-on-surface dark:text-slate-200">1 - 6</span> de <span class="font-semibold text-on-surface dark:text-slate-200" id="totalRecordsCount">14</span> visitas registradas
+      </div>
+<!-- Clean Academic Pagination -->
+<div class="flex items-center gap-1 bg-surface-container-low dark:bg-[#1a263c] p-1 rounded-lg dark:border dark:border-slate-700/60">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-lowest dark:hover:bg-[#233350] transition-colors" title="Página anterior" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold bg-primary text-on-primary shadow-sm" type="button">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold text-on-surface dark:text-slate-300 hover:bg-surface-container-lowest dark:hover:bg-[#233350] transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center font-label-md text-label-md font-semibold text-on-surface dark:text-slate-300 hover:bg-surface-container-lowest dark:hover:bg-[#233350] transition-colors" type="button">3</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-lowest dark:hover:bg-[#233350] transition-colors" title="Página siguiente" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main></div>
+<!-- Modal: Editar Registro de Visita -->
+<div aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto" id="modalEditarVisita" role="dialog">
+<div class="relative w-full max-w-2xl bg-surface-container-lowest dark:bg-[#131d31] rounded-2xl shadow-2xl overflow-hidden border border-outline-variant/30 dark:border-slate-700/80 my-8 transition-all transform animate-in fade-in zoom-in-95 duration-200">
+<!-- Modal Header -->
+<div class="bg-primary dark:bg-[#182e52] px-6 py-4 flex items-center justify-between text-on-primary">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-container dark:bg-[#244275] flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[22px]">edit_note</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-primary font-bold">Editar Registro de Visita</h3>
+<span class="font-label-sm text-[11px] text-primary-fixed-dim">Actualice los datos institucionales del visitante</span>
+</div>
+</div>
+<button aria-label="Cerrar modal" class="w-8 h-8 rounded-full hover:bg-on-primary/10 text-on-primary/80 hover:text-on-primary flex items-center justify-center transition-colors cursor-pointer" onclick="cerrarEditarVisita()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Form Body -->
+<form class="p-6 flex flex-col gap-5 max-h-[calc(100vh-12rem)] overflow-y-auto" id="formEditarVisita" onsubmit="event.preventDefault(); guardarCambiosEdicion();">
+<!-- Row 1: Fecha & Turno -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<div class="md:col-span-7 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="modalEditFecha">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">event</span>
+Fecha:
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim border border-outline-variant/30 dark:border-slate-700/80" id="modalEditFecha" required="" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant dark:text-slate-400 text-[18px] pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="modalEditTurno">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">schedule</span>
+Turno:
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim appearance-none cursor-pointer border border-outline-variant/30 dark:border-slate-700/80 pr-9" id="modalEditTurno">
+<option value="Matutino">Matutino</option>
+<option value="Vespertino">Vespertino</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant dark:text-slate-400 text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Nombre del Visitante -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="modalEditNombre">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">person</span>
+Nombre del Visitante:
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[18px]">badge</span>
+</div>
+<input class="w-full h-10 pl-10 pr-3.5 rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim border border-outline-variant/30 dark:border-slate-700/80" id="modalEditNombre" required="" type="text"/>
+</div>
+</div>
+<!-- Row 3: Carrera & Género -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<div class="md:col-span-7 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="modalEditCarrera">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">school</span>
+Carrera / Adscripción:
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim appearance-none cursor-pointer border border-outline-variant/30 dark:border-slate-700/80 pr-9" id="modalEditCarrera">
+<option value="Ing. Informática">Ing. Informática</option>
+<option value="Ing. Gestión Empresarial">Ing. Gestión Empresarial</option>
+<option value="Ing. Mecánica">Ing. Mecánica</option>
+<option value="Ing. Mecatrónica">Ing. Mecatrónica</option>
+<option value="Ing. Electrónica">Ing. Electrónica</option>
+<option value="Ing. Industrial">Ing. Industrial</option>
+<option value="Ing. Energías Renovables">Ing. Energías Renovables</option>
+<option value="Informática / Docente Titular">Informática / Docente Titular</option>
+<option value="Soporte Técnico / TI">Soporte Técnico / TI</option>
+<option value="Administración General">Administración General</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant dark:text-slate-400 text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">wc</span>
+Género:
+</span>
+<div class="flex items-center gap-2 h-10" id="modalEditGenderContainer">
+<button class="modal-gender-btn px-3 py-1.5 rounded-lg font-label-md text-label-md font-semibold transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1 flex-1 justify-center" data-gender="Masculino" onclick="selectModalGender('Masculino')" type="button">
+<span>♂</span>
+<span>Masculino</span>
+</button>
+<button class="modal-gender-btn px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] flex items-center gap-1 flex-1 justify-center border border-outline-variant/30 dark:border-slate-700/70" data-gender="Femenino" onclick="selectModalGender('Femenino')" type="button">
+<span>♀</span>
+<span>Femenino</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 4: Tipo de Visitante -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">assignment_ind</span>
+Tipo de Visitante:
+</span>
+<div class="flex flex-wrap gap-2 pt-0.5" id="modalEditRoleContainer">
+<button class="modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1.5" data-role="Alumno" onclick="selectModalRole('Alumno')" type="button">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span>Alumno</span>
+</button>
+<button class="modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-role="Docente" onclick="selectModalRole('Docente')" type="button">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span>Docente</span>
+</button>
+<button class="modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-role="Administrativo" onclick="selectModalRole('Administrativo')" type="button">
+<span class="material-symbols-outlined text-[16px]">corporate_fare</span>
+<span>Administrativo</span>
+</button>
+<button class="modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-role="Otro" onclick="selectModalRole('Otro')" type="button">
+<span class="material-symbols-outlined text-[16px]">person_outline</span>
+<span>Otro</span>
+</button>
+</div>
+</div>
+<!-- Row 5: Servicio / Motivo -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">category</span>
+Servicio / Motivo:
+</span>
+<div class="flex flex-wrap gap-2 pt-0.5" id="modalEditServiceContainer">
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1.5" data-service="Presencial" onclick="selectModalService('Presencial')" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Presencial</span>
+</button>
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-service="Virtual" onclick="selectModalService('Virtual')" type="button">
+<span class="material-symbols-outlined text-[16px]">computer</span>
+<span>Virtual</span>
+</button>
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-service="Reunión" onclick="selectModalService('Reunión')" type="button">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span>Reunión</span>
+</button>
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-service="Clase" onclick="selectModalService('Clase')" type="button">
+<span class="material-symbols-outlined text-[16px]">co_present</span>
+<span>Clase</span>
+</button>
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-service="Mantenimiento" onclick="selectModalService('Mantenimiento')" type="button">
+<span class="material-symbols-outlined text-[16px]">build</span>
+<span>Mantenimiento</span>
+</button>
+<button class="modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5" data-service="Otra" onclick="selectModalService('Otra')" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+<span>Otra</span>
+</button>
+</div>
+</div>
+<!-- Row 6: Nota / Observaciones -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface dark:text-slate-200 font-semibold flex items-center gap-1.5" for="modalEditNota">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[16px]">notes</span>
+Nota / Observaciones:
+</label>
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low dark:bg-[#1a263c] text-on-surface dark:text-slate-100 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed-dim border border-outline-variant/30 dark:border-slate-700/80" id="modalEditNota" placeholder="Ej. Consulta específica de material, préstamo de aula, etc." type="text"/>
+</div>
+<!-- Modal Footer Actions -->
+<div class="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/20 dark:border-slate-700">
+<button class="px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-[#1e2c45] transition-colors border border-outline-variant/40 dark:border-slate-700" onclick="cerrarEditarVisita()" type="button">
+Cancelar
+</button>
+<button class="px-6 py-2.5 rounded-lg font-label-lg text-label-lg font-semibold bg-primary dark:bg-primary-container text-on-primary hover:bg-[#1b396a] dark:hover:bg-[#23467f] shadow-md flex items-center gap-2 transition-all transform active:scale-95" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar Cambios</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Interactive Client-side Script to manage Form, Quick User Search, Modal and Table Operations -->
+<script>
+  // Dark Mode Toggle Logic
+  function toggleDarkMode() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    const icon = document.getElementById('themeToggleIcon');
+    const label = document.getElementById('themeToggleText');
+    if (isDark) {
+      icon.textContent = 'light_mode';
+      icon.classList.remove('text-amber-500');
+      icon.classList.add('text-amber-300');
+      label.textContent = 'Modo Claro';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      icon.textContent = 'dark_mode';
+      icon.classList.remove('text-amber-300');
+      icon.classList.add('text-amber-500');
+      label.textContent = 'Modo Oscuro';
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  // Restore Theme on load
+  if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+    const icon = document.getElementById('themeToggleIcon');
+    const label = document.getElementById('themeToggleText');
+    if (icon && label) {
+      icon.textContent = 'light_mode';
+      icon.classList.remove('text-amber-500');
+      icon.classList.add('text-amber-300');
+      label.textContent = 'Modo Claro';
+    }
+  }
+
+  // State for Main Form
+  let currentService = 'Presencial';
+  let currentRole = 'Alumno';
+  let currentGender = 'Masculino';
+
+  function selectGender(btn, gender) {
+    currentGender = gender;
+    const buttons = document.querySelectorAll('.gender-btn');
+    buttons.forEach(b => {
+      b.className = 'gender-btn px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] flex items-center gap-1.5 flex-1 justify-center dark:border dark:border-slate-700/70';
+    });
+    btn.className = 'gender-btn px-4 py-2 rounded-lg font-label-lg text-label-lg font-semibold transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-1.5 flex-1 justify-center';
+  }
+
+  function selectRole(roleName) {
+    currentRole = roleName;
+    const buttons = document.querySelectorAll('.role-pill');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-role') === roleName) {
+        btn.className = 'role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-2';
+      } else {
+        btn.className = 'role-pill px-4 py-2 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2';
+      }
+    });
+  }
+
+  // Sample User Database for Quick Match
+  const sampleUsers = {
+    '20570142': {
+      matricula: '20570142',
+      nombre: 'Carlos Alberto Mendoza Rivas',
+      rol: 'Ing. Informática | Alumno | Masculino',
+      shortRol: 'Ing. Informática / Alumno'
+    },
+    'DOC-0841': {
+      matricula: 'DOC-0841',
+      nombre: 'Ing. Roberto Hernández D.',
+      rol: 'Informática | Docente Titular | Turno Mixto',
+      shortRol: 'Informática / Docente'
+    },
+    '21570389': {
+      matricula: '21570389',
+      nombre: 'Ana Sofía Garza V.',
+      rol: 'Ing. Informática | Alumna | Femenino',
+      shortRol: 'Ing. Informática / Alumna'
+    },
+    '22570014': {
+      matricula: '22570014',
+      nombre: 'Luis Fernando Ramos P.',
+      rol: 'Ing. Gestión Empresarial | Alumno | Masculino',
+      shortRol: 'Ing. Gestión Empresarial / Alumno'
+    }
+  };
+
+  // Service Selection Logic
+  function selectService(serviceName) {
+    currentService = serviceName;
+    const buttons = document.querySelectorAll('.service-pill');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-service') === serviceName) {
+        btn.className = 'service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-md bg-primary dark:bg-primary-container text-on-primary flex items-center gap-2';
+      } else {
+        btn.className = 'service-pill px-5 py-2.5 rounded-lg font-label-lg text-label-lg font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] dark:border dark:border-slate-700/70 flex items-center gap-2';
+      }
+    });
+  }
+
+  // Live Student Search Preview
+  function handleUserSearchInput(query) {
+    // Keep function intact for prospective typeahead
+  }
+
+  // Helpers for Badges
+  function getGenderBadgeHTML(gender) {
+    if (gender === 'Femenino') {
+      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/40"><span class="text-[13px] font-bold">♀</span> Femenino</span>';
+    }
+    return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40"><span class="text-[13px] font-bold">♂</span> Masculino</span>';
+  }
+
+  function getRoleIcon(rol) {
+    if (rol === 'Docente') return 'badge';
+    if (rol === 'Administrativo') return 'corporate_fare';
+    if (rol === 'Otro') return 'person_outline';
+    return 'school';
+  }
+
+  function getRoleColorClass(rol) {
+    if (rol === 'Docente') return 'text-amber-900 dark:text-amber-300';
+    if (rol === 'Administrativo') return 'text-slate-800 dark:text-slate-300';
+    return 'text-primary dark:text-primary-fixed-dim';
+  }
+
+  function getServiceBadgeHTML(service) {
+    switch (service) {
+      case 'Presencial':
+      case 'Física':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-transparent dark:border-blue-800/40"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span> Presencial</span>';
+      case 'Virtual':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-transparent dark:border-emerald-800/40"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span> Virtual</span>';
+      case 'Reunión':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 border border-transparent dark:border-purple-800/40"><span class="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span> Reunión</span>';
+      case 'Clase':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-300 border border-transparent dark:border-amber-800/40"><span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span> Clase</span>';
+      case 'Mantenimiento':
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 border border-transparent dark:border-slate-700"><span class="w-1.5 h-1.5 rounded-full bg-slate-600 dark:bg-slate-400"></span> Mantenimiento</span>';
+      default:
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold bg-surface-container dark:bg-slate-800 text-on-surface dark:text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> ${service}</span>`;
+    }
+  }
+
+  // Register New Visit to Table
+  function handleRegisterVisit() {
+    const inputUser = document.getElementById('usuarioSearchInput').value.trim();
+    const turno = document.getElementById('turnoSelect').value;
+    const carrera = document.getElementById('carreraSelect').value;
+    const nota = document.getElementById('notaObservacionInput').value.trim();
+    const nombre = inputUser || 'Usuario Registrado';
+    const fechaInputValue = document.getElementById('fechaInput').value.trim();
+
+    // Format Current Time
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes} ${ampm}`;
+
+    // Format Current Date if text date
+    const day = now.getDate().toString().padStart(2, '0');
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const formattedDate = `${day}/${month}/${now.getFullYear()}`;
+
+    // Prepend Row to Table
+    const tbody = document.getElementById('tableBody');
+    const newTr = document.createElement('tr');
+    newTr.className = 'hover:bg-surface-container-low/60 dark:hover:bg-[#1a263c]/60 transition-colors animate-pulse';
+    
+    // Store data attributes on row
+    newTr.setAttribute('data-nombre', nombre);
+    newTr.setAttribute('data-fecha', formattedDate);
+    newTr.setAttribute('data-hora', formattedTime);
+    newTr.setAttribute('data-turno', turno);
+    newTr.setAttribute('data-carrera', carrera);
+    newTr.setAttribute('data-genero', currentGender);
+    newTr.setAttribute('data-rol', currentRole);
+    newTr.setAttribute('data-servicio', currentService);
+    newTr.setAttribute('data-nota', nota);
+
+    newTr.innerHTML = `
+      <td class="py-3 px-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 whitespace-nowrap cell-fecha">${formattedDate}</td>
+      <td class="py-3 px-space-md font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-semibold whitespace-nowrap cell-hora">${formattedTime}</td>
+      <td class="py-3 px-space-md cell-nombre">
+        <div class="flex flex-col">
+          <span class="font-label-lg text-label-lg text-on-surface dark:text-slate-100 font-semibold name-text">${nombre}</span>
+          <span class="inline-flex items-center gap-1 font-label-sm text-[11px] ${getRoleColorClass(currentRole)} font-medium mt-0.5 role-text">
+            <span class="material-symbols-outlined text-[14px]">${getRoleIcon(currentRole)}</span> ${currentRole}
+          </span>
+        </div>
+      </td>
+      <td class="py-3 px-space-md text-on-surface-variant dark:text-slate-400 cell-carrera">
+        <span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">${carrera}</span>
+      </td>
+      <td class="py-3 px-space-md whitespace-nowrap cell-genero">
+        ${getGenderBadgeHTML(currentGender)}
+      </td>
+      <td class="py-3 px-space-md cell-servicio">${getServiceBadgeHTML(currentService)}</td>
+      <td class="py-3 px-space-md text-center">
+        <button type="button" onclick="handleEditRow(this)" title="Editar registro de visita" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#1b2842] hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container text-primary dark:text-primary-fixed-dim inline-flex items-center justify-center transition-all shadow-sm border border-outline-variant/30 dark:border-slate-700">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+        </button>
+      </td>
+      <td class="py-3 px-space-md text-center">
+        <button type="button" onclick="deleteRow(this)" title="Anular o cancelar registro" class="w-8 h-8 rounded-full hover:bg-error-container text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-red-400 inline-flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[18px]">cancel</span>
+        </button>
+      </td>
+    `;
+
+    tbody.insertBefore(newTr, tbody.firstChild);
+    setTimeout(() => newTr.classList.remove('animate-pulse'), 1000);
+
+    // Update Counter Badges
+    const metricTotal = document.getElementById('metricTotal');
+    const metricMatutino = document.getElementById('metricMatutino');
+    const metricVespertino = document.getElementById('metricVespertino');
+    const totalRecords = document.getElementById('totalRecordsCount');
+
+    let currentTotal = parseInt(metricTotal.textContent) + 1;
+    metricTotal.textContent = currentTotal;
+    totalRecords.textContent = currentTotal;
+
+    if (turno === 'Matutino') {
+      metricMatutino.textContent = parseInt(metricMatutino.textContent) + 1;
+    } else {
+      metricVespertino.textContent = parseInt(metricVespertino.textContent) + 1;
+    }
+
+    // Trigger Notification Toast
+    showToast(`Registrado: ${nombre} (${currentService} - Turno ${turno})`);
+  }
+
+  // --- Modal Edit Logic ---
+  let editingRowElement = null;
+  let modalSelectedGender = 'Masculino';
+  let modalSelectedRole = 'Alumno';
+  let modalSelectedService = 'Presencial';
+
+  function handleEditRow(btn) {
+    const row = btn.closest('tr');
+    editingRowElement = row;
+
+    const data = {
+      nombre: row.getAttribute('data-nombre') || row.querySelector('.name-text')?.textContent.trim() || '',
+      fecha: row.getAttribute('data-fecha') || row.querySelector('.cell-fecha')?.textContent.trim() || '',
+      hora: row.getAttribute('data-hora') || row.querySelector('.cell-hora')?.textContent.trim() || '',
+      turno: row.getAttribute('data-turno') || 'Matutino',
+      carrera: row.getAttribute('data-carrera') || row.querySelector('.cell-carrera span')?.textContent.trim() || 'Ing. Informática',
+      genero: row.getAttribute('data-genero') || (row.querySelector('.cell-genero')?.textContent.includes('Femenino') ? 'Femenino' : 'Masculino'),
+      rol: row.getAttribute('data-rol') || (row.querySelector('.role-text')?.textContent.includes('Docente') ? 'Docente' : (row.querySelector('.role-text')?.textContent.includes('Administrativo') ? 'Administrativo' : 'Alumno')),
+      servicio: row.getAttribute('data-servicio') || 'Presencial',
+      nota: row.getAttribute('data-nota') || ''
+    };
+
+    abrirEditarVisita(data);
+  }
+
+  function abrirEditarVisita(datos) {
+    const modal = document.getElementById('modalEditarVisita');
+    if (!modal) return;
+
+    // Fill form elements
+    document.getElementById('modalEditNombre').value = datos.nombre;
+    document.getElementById('modalEditFecha').value = datos.fecha;
+    document.getElementById('modalEditTurno').value = datos.turno || 'Matutino';
+    document.getElementById('modalEditNota').value = datos.nota || '';
+
+    // Carrera Select handling
+    const carreraSelect = document.getElementById('modalEditCarrera');
+    let matched = false;
+    for (let i = 0; i < carreraSelect.options.length; i++) {
+      if (carreraSelect.options[i].value === datos.carrera) {
+        carreraSelect.selectedIndex = i;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      // Add option if not present (e.g. specialized adscription)
+      const opt = document.createElement('option');
+      opt.value = datos.carrera;
+      opt.textContent = datos.carrera;
+      opt.selected = true;
+      carreraSelect.appendChild(opt);
+    }
+
+    // Gender
+    selectModalGender(datos.genero || 'Masculino');
+
+    // Role
+    selectModalRole(datos.rol || 'Alumno');
+
+    // Service
+    selectModalService(datos.servicio || 'Presencial');
+
+    // Show modal
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarEditarVisita() {
+    const modal = document.getElementById('modalEditarVisita');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    editingRowElement = null;
+  }
+
+  function selectModalGender(gender) {
+    modalSelectedGender = gender;
+    const buttons = document.querySelectorAll('.modal-gender-btn');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-gender') === gender) {
+        btn.className = 'modal-gender-btn px-3 py-1.5 rounded-lg font-label-md text-label-md font-semibold transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1 flex-1 justify-center';
+      } else {
+        btn.className = 'modal-gender-btn px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] flex items-center gap-1 flex-1 justify-center border border-outline-variant/30 dark:border-slate-700/70';
+      }
+    });
+  }
+
+  function selectModalRole(roleName) {
+    modalSelectedRole = roleName;
+    const buttons = document.querySelectorAll('.modal-role-pill');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-role') === roleName) {
+        btn.className = 'modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1.5';
+      } else {
+        btn.className = 'modal-role-pill px-3 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5';
+      }
+    });
+  }
+
+  function selectModalService(serviceName) {
+    modalSelectedService = serviceName;
+    const buttons = document.querySelectorAll('.modal-service-pill');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-service') === serviceName) {
+        btn.className = 'modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-primary text-on-primary flex items-center gap-1.5';
+      } else {
+        btn.className = 'modal-service-pill px-3.5 py-1.5 rounded-lg font-label-md text-label-md font-medium transition-all shadow-sm bg-surface-container dark:bg-[#1a263c] text-on-surface dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#233350] border border-outline-variant/30 dark:border-slate-700/70 flex items-center gap-1.5';
+      }
+    });
+  }
+
+  function guardarCambiosEdicion() {
+    if (!editingRowElement) {
+      cerrarEditarVisita();
+      return;
+    }
+
+    const nuevoNombre = document.getElementById('modalEditNombre').value.trim();
+    const nuevaFecha = document.getElementById('modalEditFecha').value.trim();
+    const nuevoTurno = document.getElementById('modalEditTurno').value;
+    const nuevaCarrera = document.getElementById('modalEditCarrera').value;
+    const nuevaNota = document.getElementById('modalEditNota').value.trim();
+    const nuevoGenero = modalSelectedGender;
+    const nuevoRol = modalSelectedRole;
+    const nuevoServicio = modalSelectedService;
+
+    // Check shift change to update metrics if changed
+    const turnoAnterior = editingRowElement.getAttribute('data-turno');
+    if (turnoAnterior && turnoAnterior !== nuevoTurno) {
+      const metricMatutino = document.getElementById('metricMatutino');
+      const metricVespertino = document.getElementById('metricVespertino');
+      if (nuevoTurno === 'Matutino') {
+        metricMatutino.textContent = parseInt(metricMatutino.textContent) + 1;
+        metricVespertino.textContent = Math.max(0, parseInt(metricVespertino.textContent) - 1);
+      } else {
+        metricVespertino.textContent = parseInt(metricVespertino.textContent) + 1;
+        metricMatutino.textContent = Math.max(0, parseInt(metricMatutino.textContent) - 1);
+      }
+    }
+
+    // Update row attributes
+    editingRowElement.setAttribute('data-nombre', nuevoNombre);
+    editingRowElement.setAttribute('data-fecha', nuevaFecha);
+    editingRowElement.setAttribute('data-turno', nuevoTurno);
+    editingRowElement.setAttribute('data-carrera', nuevaCarrera);
+    editingRowElement.setAttribute('data-genero', nuevoGenero);
+    editingRowElement.setAttribute('data-rol', nuevoRol);
+    editingRowElement.setAttribute('data-servicio', nuevoServicio);
+    editingRowElement.setAttribute('data-nota', nuevaNota);
+
+    // Update DOM cells
+    const cellFecha = editingRowElement.querySelector('.cell-fecha');
+    if (cellFecha) cellFecha.textContent = nuevaFecha;
+
+    const nameText = editingRowElement.querySelector('.name-text');
+    if (nameText) nameText.textContent = nuevoNombre;
+
+    const roleText = editingRowElement.querySelector('.role-text');
+    if (roleText) {
+      roleText.className = `inline-flex items-center gap-1 font-label-sm text-[11px] ${getRoleColorClass(nuevoRol)} font-medium mt-0.5 role-text`;
+      roleText.innerHTML = `<span class="material-symbols-outlined text-[14px]">${getRoleIcon(nuevoRol)}</span> ${nuevoRol}`;
+    }
+
+    const cellCarrera = editingRowElement.querySelector('.cell-carrera');
+    if (cellCarrera) {
+      cellCarrera.innerHTML = `<span class="inline-block bg-surface-container dark:bg-[#1e2a42] text-on-surface dark:text-slate-300 px-2 py-0.5 rounded text-[12px]">${nuevaCarrera}</span>`;
+    }
+
+    const cellGenero = editingRowElement.querySelector('.cell-genero');
+    if (cellGenero) {
+      cellGenero.innerHTML = getGenderBadgeHTML(nuevoGenero);
+    }
+
+    const cellServicio = editingRowElement.querySelector('.cell-servicio');
+    if (cellServicio) {
+      cellServicio.innerHTML = getServiceBadgeHTML(nuevoServicio);
+    }
+
+    // Visual feedback
+    editingRowElement.classList.add('bg-primary-container/20', 'dark:bg-primary-container/40');
+    setTimeout(() => {
+      editingRowElement.classList.remove('bg-primary-container/20', 'dark:bg-primary-container/40');
+    }, 1200);
+
+    cerrarEditarVisita();
+    showToast(`Registro actualizado: ${nuevoNombre}`);
+  }
+
+  // Close modal when clicking backdrop
+  document.getElementById('modalEditarVisita')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+      cerrarEditarVisita();
+    }
+  });
+
+  // Delete / Cancel Row
+  function deleteRow(btn) {
+    const row = btn.closest('tr');
+    if (confirm('¿Desea anular esta entrada del registro de asistencias?')) {
+      row.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+      setTimeout(() => {
+        row.remove();
+        const metricTotal = document.getElementById('metricTotal');
+        const count = Math.max(0, parseInt(metricTotal.textContent) - 1);
+        metricTotal.textContent = count;
+        document.getElementById('totalRecordsCount').textContent = count;
+        showToast('El registro ha sido anulado de la bitácora activa.');
+      }, 300);
+    }
+  }
+
+  // Toast Function
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const details = document.getElementById('toastDetails');
+    details.textContent = message;
+    toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-[-100px]', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3500);
+  }
+
+  // Preset Filters
+  function setFilterPreset(preset) {
+    const buttons = document.querySelectorAll('.preset-btn');
+    buttons.forEach(b => {
+      b.className = 'preset-btn px-3 py-1 rounded text-[12px] font-semibold text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-[#202f4a]';
+    });
+    event.target.className = 'preset-btn px-3 py-1 rounded text-[12px] font-semibold bg-primary text-on-primary';
+
+    const hoy = '2026-11-23';
+    const inputDesde = document.getElementById('filtroDesde');
+    const inputHasta = document.getElementById('filtroHasta');
+
+    if (preset === 'hoy') {
+      inputDesde.value = hoy;
+      inputHasta.value = hoy;
+    } else if (preset === 'semana') {
+      inputDesde.value = '2026-11-17';
+      inputHasta.value = hoy;
+    } else if (preset === 'mes') {
+      inputDesde.value = '2026-11-01';
+      inputHasta.value = hoy;
+    }
+    applyDateFilter();
+  }
+
+  function applyDateFilter() {
+    const desde = document.getElementById('filtroDesde').value;
+    const hasta = document.getElementById('filtroHasta').value;
+    showToast(`Filtro aplicado del ${desde} al ${hasta}`);
+  }
+
+  function exportToCSV() {
+    showToast('Generando reporte institucional en formato CSV...');
+  }
+</script></body></html>

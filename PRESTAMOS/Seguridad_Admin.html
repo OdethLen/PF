@@ -1,0 +1,610 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Copias de Seguridad - Biblioteca Tec Monclova</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#44b5a8",
+            "background": "#f8f9ff",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary-fixed": "#001a40",
+            "tertiary": "#002a26",
+            "tertiary-fixed": "#89f5e7",
+            "secondary-fixed": "#ffdea5",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#785a1a",
+            "outline-variant": "#c4c6d0",
+            "on-tertiary-fixed": "#00201d",
+            "surface-dim": "#cbdbf5",
+            "surface-container-high": "#dce9ff",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed-variant": "#5d4201",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#261900",
+            "inverse-surface": "#213145",
+            "primary-fixed-dim": "#acc7ff",
+            "on-surface": "#0b1c30",
+            "on-tertiary-fixed-variant": "#005049",
+            "surface-variant": "#d3e4fe",
+            "on-background": "#0b1c30",
+            "outline": "#747780",
+            "tertiary-container": "#00423c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#89a4dc",
+            "on-surface-variant": "#44474f",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-bright": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "primary": "#002351",
+            "secondary": "#775a19",
+            "surface-tint": "#435e91",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#e9c176",
+            "secondary-container": "#fed488",
+            "primary-container": "#1b396a",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "primary-fixed": "#d7e2ff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#acc7ff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#2a4678"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "margin-mobile": "1rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "citation-code": ["Inter"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "citation-code": ["13px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }],
+            "display-hero-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-hero": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card {
+      box-shadow: 0px 1px 3px rgba(27, 57, 106, 0.04), 0px 4px 12px rgba(27, 57, 106, 0.03);
+    }
+    .ambient-card:hover {
+      box-shadow: 0px 4px 12px rgba(27, 57, 106, 0.08), 0px 12px 28px rgba(27, 57, 106, 0.06);
+    }
+    .dark .ambient-card {
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-background dark:bg-on-surface text-on-surface dark:text-inverse-on-surface font-body-md text-body-md transition-colors duration-200 min-h-screen">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-primary/40 z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+<!-- Fixed SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-primary dark:bg-inverse-surface text-on-primary dark:text-inverse-on-surface shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<!-- Top Brand & Navigation -->
+<div class="flex flex-col gap-6 overflow-y-auto">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center border border-secondary-container/40 shrink-0">
+<span class="material-symbols-outlined text-secondary-container">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary dark:text-inverse-on-surface leading-tight">Tec Monclova</span>
+<span class="font-label-sm text-label-sm text-secondary-container tracking-wider">TECNM • SISTEMA BIBLIOTECARIO</span>
+</div>
+</div>
+<!-- Navigation Section -->
+<div class="flex flex-col gap-1">
+<span class="px-3 pb-1 font-label-sm text-label-sm text-on-primary-container dark:text-primary-fixed-dim tracking-wider">MÓDULOS DE GESTIÓN</span>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Administración de Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">book</span>
+<span>Préstamos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_return</span>
+<span>Devoluciones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-primary-container dark:text-on-surface-variant hover:bg-primary-container dark:hover:bg-surface-container-high hover:text-on-primary dark:hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Registro de Asistencia</span>
+</a>
+<!-- Active Navigation Item: Copias de Seguridad -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary-container text-secondary-container dark:text-secondary-fixed font-bold border-l-4 border-secondary-container transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px] text-secondary-container dark:text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">backup</span>
+<span>Copias de Seguridad</span>
+</a>
+</div>
+</div>
+<!-- Bottom Theme Toggle & User Profile -->
+<div class="flex flex-col gap-3 pt-4 border-t border-primary-container/60 dark:border-outline/30">
+<!-- Theme Toggle Button -->
+<button class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary-container/60 dark:bg-surface-container-high/20 text-on-primary dark:text-inverse-on-surface hover:bg-primary-container dark:hover:bg-surface-container-high/40 transition-all duration-200 active:scale-[0.98]" id="theme-toggle-btn" onclick="toggleTheme()" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" id="theme-icon">dark_mode</span>
+<span id="theme-label">Modo Oscuro</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-primary-container">swap_horiz</span>
+</button>
+<!-- User Profile Card -->
+<div class="flex items-center justify-between gap-2 px-2 py-2 rounded-xl bg-primary-container/40 dark:bg-on-surface/30">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative shrink-0">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-label-lg text-label-lg font-bold">
+              MR
+            </div>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-on-tertiary-container ring-2 ring-primary dark:ring-inverse-surface" title="En línea"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-primary dark:text-inverse-on-surface truncate">Lic. M. Rodríguez</span>
+<span class="font-body-sm text-body-sm text-on-primary-container dark:text-primary-fixed-dim truncate">Administradora del Sistema</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim inline-block"></span>
+              En línea
+            </span>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary-container transition-colors shrink-0" title="Cerrar sesión" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="lg:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Clean, corner-to-corner, no right-side icons/dots, no border-b) -->
+<header class="sticky top-0 z-20 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none transition-colors duration-200">
+<div class="flex justify-between items-center w-full px-4 sm:px-8 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-primary-container transition-colors" onclick="toggleMobileSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-primary dark:text-on-primary">
+            Biblioteca Tec Monclova
+          </h1>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+<!-- Section Title -->
+<section class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface">
+          Copias de Seguridad y Respaldo del Sistema
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-primary-fixed-dim"><br></p>
+</section>
+<!-- 4 Centered KPI Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+<!-- KPI 1 -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-5 flex flex-col items-center text-center gap-2 transition-all duration-200">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container mb-1">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim">Último Respaldo</span>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-primary font-bold">Hoy, 03:00 AM</span>
+
+</div>
+<!-- KPI 2 -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-5 flex flex-col items-center text-center gap-2 transition-all duration-200">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container mb-1">
+<span class="material-symbols-outlined">folder_zip</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim">Total de Copias</span>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-primary font-bold" id="kpi-total-backups">24</span>
+
+</div>
+<!-- KPI 3 -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-5 flex flex-col items-center text-center gap-2 transition-all duration-200">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container mb-1">
+<span class="material-symbols-outlined">hard_drive</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim">Espacio Utilizado</span>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-primary font-bold">4.8 GB</span>
+
+</div>
+<!-- KPI 4 -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-5 flex flex-col items-center text-center gap-2 transition-all duration-200">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container mb-1">
+<span class="material-symbols-outlined">autorenew</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim">Respaldo Automático</span>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-primary font-bold">Diario</span>
+
+</div>
+</section>
+<!-- Two Panels Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Left Panel: Generar Respaldo Manual -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-6 flex flex-col justify-between gap-5">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-primary">Generar Respaldo Manual</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">Seleccione los módulos a incluir en el archivo comprimido.</p>
+</div>
+</div>
+<!-- Checkboxes -->
+
+<!-- Optional Note Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim" for="backup-note">Nota o etiqueta del respaldo (opcional)</label>
+<input class="w-full h-10 px-3 rounded-lg border border-outline-variant dark:border-outline/40 bg-surface-container-lowest dark:bg-on-surface/40 text-on-surface dark:text-inverse-on-surface placeholder-outline dark:placeholder-primary-fixed-dim/60 font-body-md text-body-md focus:border-primary dark:focus:border-secondary-container focus:ring-1 focus:ring-primary dark:focus:ring-secondary-container" id="backup-note" placeholder="Ej. Cierre de semestre Enero-Junio 2025" type="text">
+</div>
+<!-- Progress Bar (Hidden by default) -->
+<div class="hidden flex-col gap-1.5" id="manual-backup-progress">
+<div class="flex justify-between font-label-sm text-label-sm text-primary dark:text-secondary-container">
+<span>Generando paquete cifrado (.sql.gz)...</span>
+<span id="progress-percent">0%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container dark:bg-on-surface/40 overflow-hidden">
+<div class="h-full bg-primary dark:bg-secondary-container transition-all duration-300" id="progress-bar" style="width: 0%"></div>
+</div>
+</div>
+</div>
+<button class="w-full h-11 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 border-b-2 border-secondary-container transition-all duration-200 active:scale-[0.99]" id="btn-generate-backup" onclick="triggerManualBackup()" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">backup</span>
+<span>Generar Copia de Seguridad Ahora</span>
+</button>
+</div>
+<!-- Right Panel: Configuración de Respaldo Automático -->
+<div class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl p-6 flex flex-col justify-between gap-5">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed dark:bg-primary-container flex items-center justify-center text-primary dark:text-secondary-container">
+<span class="material-symbols-outlined text-[20px]">settings_backup_restore</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-primary">Configuración de Respaldo Automático</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">Programación periódica sin intervención manual.</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-outline-variant dark:bg-on-surface/50 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary dark:peer-checked:bg-secondary-container"></div>
+</label>
+</div>
+<!-- Selectors Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim" for="freq-select">Frecuencia</label>
+<select class="w-full h-10 px-3 rounded-lg border border-outline-variant dark:border-outline/40 bg-surface-container-lowest dark:bg-on-surface/40 text-on-surface dark:text-inverse-on-surface font-body-md text-body-md focus:border-primary dark:focus:border-secondary-container focus:ring-1 focus:ring-primary" id="freq-select">
+<option selected="" value="Diario">Diario</option>
+<option value="Semanal">Semanal</option>
+<option value="Mensual">Mensual</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant dark:text-primary-fixed-dim" for="time-select">Hora de ejecución</label>
+<select class="w-full h-10 px-3 rounded-lg border border-outline-variant dark:border-outline/40 bg-surface-container-lowest dark:bg-on-surface/40 text-on-surface dark:text-inverse-on-surface font-body-md text-body-md focus:border-primary dark:focus:border-secondary-container focus:ring-1 focus:ring-primary" id="time-select">
+<option selected="" value="03:00 AM">03:00 AM</option>
+<option value="01:00 AM">01:00 AM</option>
+<option value="11:30 PM">11:30 PM</option>
+</select>
+</div>
+
+
+</div>
+</div>
+<button class="w-full h-11 px-5 rounded-lg border border-primary dark:border-secondary-container text-primary dark:text-secondary-container hover:bg-primary/5 dark:hover:bg-secondary-container/10 font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99]" onclick="showToast('Configuración de respaldo automático guardada correctamente.')" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Guardar Configuración</span>
+</button>
+</div>
+</section>
+<!-- Bottom Table: Historial de Copias de Seguridad -->
+<section class="ambient-card bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/30 rounded-2xl overflow-hidden">
+<!-- Table Header & Filters -->
+<div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/40 dark:border-outline/30">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-primary">Historial de Copias de Seguridad</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">Registro cronológico de respaldos almacenados en el sistema.</p>
+</div>
+
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low dark:bg-on-surface/30 border-b border-outline-variant/40 dark:border-outline/30">
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider">ARCHIVO DE RESPALDO</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider">FECHA Y HORA</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider">TIPO</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider">TAMAÑO</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider">ESTADO</th>
+<th class="px-6 py-3.5 font-label-sm text-label-sm text-on-surface-variant dark:text-primary-fixed-dim tracking-wider text-right">ACCIONES</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 dark:divide-outline/20" id="backups-table-body">
+<tr class="backup-row hover:bg-surface-container-low/60 dark:hover:bg-on-surface/20 transition-colors" data-name="backup_tecnm_2025_05_14.sql.gz" data-type="Automático">
+<td class="px-6 py-4 font-citation-code text-citation-code text-on-surface dark:text-inverse-on-surface font-medium">backup_tecnm_2025_05_14.sql.gz</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">14 May 2025, 03:00 AM</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed dark:bg-primary-container text-primary dark:text-primary-fixed">Automático</span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface">214 MB</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed/60 dark:bg-tertiary-container text-on-tertiary-fixed-variant dark:text-tertiary-fixed">Completado</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-primary dark:text-primary-fixed hover:bg-primary-fixed/50 dark:hover:bg-primary-container transition-colors" onclick="showToast('Descargando backup_tecnm_2025_05_14.sql.gz...')" title="Descargar" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary dark:text-secondary-container hover:bg-secondary-fixed/50 dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="openRestoreModal('backup_tecnm_2025_05_14.sql.gz')" title="Restaurar" type="button">
+<span class="material-symbols-outlined text-[18px]">restore</span>
+</button>
+<button class="p-1.5 rounded-lg text-error dark:text-error-container hover:bg-error-container/50 dark:hover:bg-on-error-container/40 transition-colors" onclick="showToast('Respaldo eliminado del historial.')" title="Eliminar" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="backup-row hover:bg-surface-container-low/60 dark:hover:bg-on-surface/20 transition-colors" data-name="backup_tecnm_2025_05_13_cierre.sql.gz" data-type="Manual">
+<td class="px-6 py-4 font-citation-code text-citation-code text-on-surface dark:text-inverse-on-surface font-medium">backup_tecnm_2025_05_13_cierre.sql.gz</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">13 May 2025, 05:42 PM</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed/70 dark:bg-on-secondary-fixed-variant/50 text-on-secondary-fixed-variant dark:text-secondary-fixed">Manual</span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface">212 MB</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed/60 dark:bg-tertiary-container text-on-tertiary-fixed-variant dark:text-tertiary-fixed">Completado</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-primary dark:text-primary-fixed hover:bg-primary-fixed/50 dark:hover:bg-primary-container transition-colors" onclick="showToast('Descargando backup_tecnm_2025_05_13_cierre.sql.gz...')" title="Descargar" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary dark:text-secondary-container hover:bg-secondary-fixed/50 dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="openRestoreModal('backup_tecnm_2025_05_13_cierre.sql.gz')" title="Restaurar" type="button">
+<span class="material-symbols-outlined text-[18px]">restore</span>
+</button>
+<button class="p-1.5 rounded-lg text-error dark:text-error-container hover:bg-error-container/50 dark:hover:bg-on-error-container/40 transition-colors" onclick="showToast('Respaldo eliminado del historial.')" title="Eliminar" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="backup-row hover:bg-surface-container-low/60 dark:hover:bg-on-surface/20 transition-colors" data-name="backup_tecnm_2025_05_13.sql.gz" data-type="Automático">
+<td class="px-6 py-4 font-citation-code text-citation-code text-on-surface dark:text-inverse-on-surface font-medium">backup_tecnm_2025_05_13.sql.gz</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">13 May 2025, 03:00 AM</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed dark:bg-primary-container text-primary dark:text-primary-fixed">Automático</span>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface">211 MB</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed/60 dark:bg-tertiary-container text-on-tertiary-fixed-variant dark:text-tertiary-fixed">Completado</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-primary dark:text-primary-fixed hover:bg-primary-fixed/50 dark:hover:bg-primary-container transition-colors" onclick="showToast('Descargando backup_tecnm_2025_05_13.sql.gz...')" title="Descargar" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded-lg text-secondary dark:text-secondary-container hover:bg-secondary-fixed/50 dark:hover:bg-on-secondary-fixed-variant/40 transition-colors" onclick="openRestoreModal('backup_tecnm_2025_05_13.sql.gz')" title="Restaurar" type="button">
+<span class="material-symbols-outlined text-[18px]">restore</span>
+</button>
+<button class="p-1.5 rounded-lg text-error dark:text-error-container hover:bg-error-container/50 dark:hover:bg-on-error-container/40 transition-colors" onclick="showToast('Respaldo eliminado del historial.')" title="Eliminar" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Restore Confirmation Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-primary/50 backdrop-blur-xs" id="restore-modal">
+<div class="w-full max-w-md rounded-2xl bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant/60 dark:border-outline/40 shadow-2xl overflow-hidden">
+<!-- Navy Header -->
+<div class="bg-primary dark:bg-primary-container px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-primary">
+<span class="material-symbols-outlined text-secondary-container">warning</span>
+<h4 class="font-headline-sm text-headline-sm">Confirmar Restauración</h4>
+</div>
+<button class="text-on-primary-container hover:text-on-primary transition-colors" onclick="closeRestoreModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6 flex flex-col gap-4">
+<p class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface">
+          Está a punto de restaurar la base de datos del sistema utilizando el siguiente archivo:
+        </p>
+<div class="px-3.5 py-2.5 rounded-xl bg-surface-container-low dark:bg-on-surface/40 border border-outline-variant/50 dark:border-outline/30 font-citation-code text-citation-code text-primary dark:text-secondary-container font-semibold break-all" id="modal-filename">
+          backup_tecnm_2025_05_14.sql.gz
+        </div>
+<p class="font-body-sm text-body-sm text-error dark:text-error-container bg-error-container/30 dark:bg-on-error-container/20 p-3 rounded-xl border border-error/20">
+          Advertencia: Esta acción sobrescribirá los registros actuales posteriores a la fecha del respaldo seleccionado.
+        </p>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 h-10 rounded-lg border border-outline-variant dark:border-outline/50 text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-on-surface/30 font-label-lg text-label-lg transition-colors" onclick="closeRestoreModal()" type="button">
+            Cancelar
+          </button>
+<button class="px-4 h-10 rounded-lg bg-primary hover:bg-primary-container text-on-primary border-b-2 border-secondary-container font-label-lg text-label-lg transition-colors" onclick="confirmRestore()" type="button">
+            Confirmar Restauración
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-primary dark:bg-primary-container text-on-primary shadow-lg border-l-4 border-secondary-container" id="toast-notification">
+<span class="material-symbols-outlined text-secondary-container">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-message">Operación completada.</span>
+</div>
+<script>
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      if (isDark) {
+        icon.textContent = 'light_mode';
+        label.textContent = 'Modo Claro';
+      } else {
+        icon.textContent = 'dark_mode';
+        label.textContent = 'Modo Oscuro';
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function triggerManualBackup() {
+      const progressContainer = document.getElementById('manual-backup-progress');
+      const progressBar = document.getElementById('progress-bar');
+      const progressPercent = document.getElementById('progress-percent');
+      const btn = document.getElementById('btn-generate-backup');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-not-allowed');
+      progressContainer.classList.remove('hidden');
+      progressContainer.classList.add('flex');
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 25;
+        progressBar.style.width = progress + '%';
+        progressPercent.textContent = progress + '%';
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            progressContainer.classList.add('hidden');
+            progressContainer.classList.remove('flex');
+            progressBar.style.width = '0%';
+            btn.disabled = false;
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+
+            const kpiTotal = document.getElementById('kpi-total-backups');
+            kpiTotal.textContent = parseInt(kpiTotal.textContent, 10) + 1;
+
+            showToast('Copia de seguridad manual generada y almacenada exitosamente.');
+          }, 350);
+        }
+      }, 250);
+    }
+
+    function filterBackups() {
+      const query = document.getElementById('search-backups').value.toLowerCase();
+      const typeFilter = document.getElementById('filter-type').value;
+      const rows = document.querySelectorAll('.backup-row');
+
+      rows.forEach(row => {
+        const name = row.getAttribute('data-name').toLowerCase();
+        const type = row.getAttribute('data-type');
+        const matchesSearch = name.includes(query);
+        const matchesType = typeFilter === 'Todos' || type === typeFilter;
+        row.style.display = (matchesSearch && matchesType) ? '' : 'none';
+      });
+    }
+
+    function openRestoreModal(filename) {
+      document.getElementById('modal-filename').textContent = filename;
+      const modal = document.getElementById('restore-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRestoreModal() {
+      const modal = document.getElementById('restore-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmRestore() {
+      const filename = document.getElementById('modal-filename').textContent;
+      closeRestoreModal();
+      showToast('Restauración iniciada desde ' + filename);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+  </script>
+
+
+</body></html>
